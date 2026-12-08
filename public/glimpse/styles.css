@@ -448,3 +448,16 @@ h2 span { color: var(--tail); font-weight: 400; }
   .mmenu { width: auto; left: 12px; }
   .log-l i { width: 54px; }
 }
+
+/* Donate: Ko-fi line in the closing block */
+.closing .kofi { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; padding: 9px 16px 9px 12px; border-radius: 999px; background: rgba(255,255,255,.7); box-shadow: var(--ring); color: var(--ink-soft); font-size: 13.5px; line-height: 18px; text-decoration: none; transition: background .2s var(--ease), color .2s var(--ease); }
+.closing .kofi:hover { background: #fff; color: var(--ink-body); }
+.closing .kofi b { font-weight: 500; color: var(--ink); }
+.closing .kofi img { width: 22px; height: auto; flex: none; transform: rotate(-6deg); transition: transform .3s var(--ease); }
+.closing .kofi:hover img { transform: rotate(0deg) scale(1.08); }
+.closing .kofi svg { width: 13px; height: 13px; flex: none; color: var(--ink-faint); }
+.closing .kofi i { font-style: normal; }
+.pfoot nav { flex-wrap: wrap; row-gap: 8px; }
+.pfoot nav a { white-space: nowrap; }
+@media (max-width: 520px) { .closing .kofi .opt { display: none; } }
+@media (prefers-reduced-motion: reduce) { .closing .kofi img { transition: none; } }
