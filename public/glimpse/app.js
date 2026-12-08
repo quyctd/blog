@@ -8,7 +8,7 @@
     if (!sp || !word || !box || !word.animate) return;
     // One word per demo file. The Markdown slide keeps the tagline's own word, so each cycle starts and ends on "anything."
     var WORDS = ['anything.', 'databases.', 'code.', 'zips.', '3D scans.'];
-    var LIT = '#1f9cf5', GREY = getComputedStyle(box.querySelector('.hl-clip')).color, BAR = '#d6d9de';
+    var BAR = getComputedStyle(bar).borderLeftColor;
 
     // Springs as CSS linear(), from a damping ratio and a response time in seconds.
     function spring(damping, response) {
@@ -66,7 +66,7 @@
       i = i % WORDS.length;
       if (i === index) { return; }
       index = i;
-      // The old word rolls up and out of its own layer; the new one rolls in from below in blue, then settles to grey.
+      // The old word rolls up and out of its own layer; the new one rolls in from below.
       var old = current, from = box.getBoundingClientRect().width;
       old.el.classList.add('gone');
       var outs = old.chars.map(function (ch, k) {
@@ -82,7 +82,6 @@
       current.chars.forEach(function (ch, k) {
         ch.animate([{ transform: 'translateY(.7em)', opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }],
           { duration: IN.duration, delay: lead + k * 22, easing: IN.easing, fill: 'backwards' });
-        ch.animate([{ color: LIT }, { color: LIT, offset: .45 }, { color: GREY }], { duration: 1500, delay: lead + k * 22, easing: 'ease', fill: 'backwards' });
       });
     };
   })();

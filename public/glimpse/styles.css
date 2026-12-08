@@ -78,10 +78,11 @@ h1 { margin: 0; max-width: 1000px; font: 650 86px/82px var(--display); letter-sp
 .hl-tail { white-space: nowrap; }
 .hl-word { display: inline-block; text-align: left; }
 .hl-in { position: relative; display: inline-block; vertical-align: bottom; }
-.hl-clip { display: block; color: var(--ink-faint); clip-path: inset(-.14em -1em -.24em -1em); }
+.hl-clip { display: block; clip-path: inset(-.14em -1em -.24em -1em); }
+.hl-clip:not(:has(.ch)), .hl-clip .ch { background: var(--logo); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--accent-ink); }
 .hl-clip.gone { position: absolute; left: 0; top: 0; pointer-events: none; }
 .hl-clip .ch { display: inline-block; }
-.hl-bar { position: absolute; left: .03em; right: .06em; bottom: -.17em; height: .12em; border: .042em solid #d6d9de; border-top: 0; border-radius: 0 0 .06em .06em; }
+.hl-bar { position: absolute; left: .03em; right: .06em; bottom: -.17em; height: .12em; border: .042em solid #a9defa; border-top: 0; border-radius: 0 0 .06em .06em; }
 .hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-top: 34px; }
 .lead { margin: 0; max-width: 540px; font: 400 17px/27.7px var(--sans); color: var(--ink-soft); }
 .lead b { color: var(--ink); font-weight: 500; }
