@@ -180,7 +180,7 @@ h1 { margin: 0; max-width: 1000px; font: 650 86px/82px var(--display); letter-sp
   transition: width 300ms var(--ease), background-color 300ms var(--ease); }
 .dots .d.on { width: 48px; background: #d6d8dd; }
 .dots .d b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); border-radius: inherit; }
-.dots .d.on b { animation: fill 4.5s linear forwards; }
+.dots .d.on b { animation: fill 3s linear forwards; }
 .paused .dots .d.on b { animation-play-state: paused; }
 @keyframes fill { to { width: 100%; } }
 .pp { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #eeeff2; display: grid; place-items: center; cursor: pointer; transition: background-color 150ms var(--ease); }
