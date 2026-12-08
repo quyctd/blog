@@ -93,7 +93,9 @@ h1 span { color: var(--ink-faint); }
     repeating-radial-gradient(circle at 50% 70%, rgba(255,255,255,0) 0 63px, rgba(255,255,255,.75) 64px 65.5px, rgba(255,255,255,0) 66.5px 96px);
   -webkit-mask-image: radial-gradient(70% 85% at 50% 70%, #000 30%, transparent 80%); mask-image: radial-gradient(70% 85% at 50% 70%, #000 30%, transparent 80%); }
 
-.cap-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 34px 24px 0; }
+/* The key sits on the window's left edge and never moves; captions start beside it, so changing slides shifts nothing. */
+.cap-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; width: min(760px, 70%); height: 78px; margin: 0 auto; padding: 34px 0 0; }
+.cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap { margin: 0; font: 600 21px/25px var(--sans); letter-spacing: -0.015em; transition: opacity 200ms var(--ease); }
 .cap span { color: var(--tail); font-weight: 400; }
 /* a keycap like a Mac keyboard's: dark cap, symbol top right, word bottom left (as on "⌘ command").
@@ -117,8 +119,13 @@ h1 span { color: var(--ink-faint); }
 .qwin.pop { animation: pop 420ms cubic-bezier(.2, .8, .2, 1); }
 @keyframes pop { from { transform: translateX(-50%) translateY(18px) scale(.975); opacity: .4; } to { transform: translateX(-50%); opacity: 1; } }
 .bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-bottom: 1px solid #f0f1f3; background: linear-gradient(#fbfbfc, #f6f7f8); }
-.bar i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #c9ccd2; }
-.bar .file { margin-left: 6px; font: 600 12.5px/1 var(--sans); color: #2b2e34; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* macOS window buttons: close, minimise, zoom, with the faint rim and top light they have on screen. */
+.bar i, .term-bar i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #ff5f57;
+  box-shadow: inset 0 0 0 .5px rgba(0,0,0,.18), inset 0 1px 1px rgba(255,255,255,.35); }
+.bar i:nth-of-type(2), .term-bar i:nth-of-type(2) { background: #febc2e; }
+.bar i:nth-of-type(3), .term-bar i:nth-of-type(3) { background: #28c840; }
+.bar i:nth-of-type(3) { margin-right: 2px; }
+.bar .file { margin-left: 8px; font: 600 12.5px/1 var(--sans); color: #2b2e34; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar .open { margin-left: auto; flex: none; font: 500 11.5px/1 var(--sans); color: #2b2e34; background: rgba(232,232,237,.72); padding: 6px 11px; border-radius: 999px; }
 .bar .share { flex: none; width: 15px; height: 15px; margin-left: 8px; color: var(--ink-soft); }
 .shot { position: relative; aspect-ratio: 10 / 7; background: #fff; }
@@ -181,6 +188,7 @@ h2 span { color: var(--tail); font-weight: 400; }
 .mini .bar i { width: 9px; height: 9px; }
 .mini .bar .file { font-size: 11px; margin-left: 4px; }
 .mini .bar .open { font-size: 10px; padding: 4px 8px; }
+.mini .bar .share { width: 12px; height: 12px; margin-left: 6px; }
 .mini img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; }
 .name { margin-top: 20px; }
 .name b { display: block; font: 600 20px/26px var(--sans); letter-spacing: -0.025em; }
@@ -265,7 +273,7 @@ h2 span { color: var(--tail); font-weight: 400; }
 .art-term { display: grid; place-items: center; background: var(--band); }
 .term { width: min(290px, 88%); border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 16px 32px -16px rgba(16,24,40,.22); }
 .term-bar { position: relative; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; background: #f6f7f8; border-bottom: 1px solid #eef0f2; }
-.term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #d3d6db; }
+.term-bar i { width: 9px; height: 9px; }
 .term-bar span { position: absolute; left: 0; right: 0; text-align: center; font: 500 11px/1 var(--sans); color: var(--ink-soft); pointer-events: none; }
 .term code { display: block; padding: 14px 14px 18px; font: 400 12.5px/21px var(--mono); color: var(--ink); white-space: pre; }
 .t-dim { color: var(--ink-faint); }
@@ -373,7 +381,7 @@ h2 span { color: var(--tail); font-weight: 400; }
 }
 @media (max-width: 1100px) {
   .desk { display: none; }
-  .qwin { width: min(820px, 84%); }
+  .qwin, .cap-row { width: min(820px, 84%); }
   .top nav a.hide-tab { display: none; }
 }
 @media (min-width: 1101px) {
@@ -392,8 +400,8 @@ h2 span { color: var(--tail); font-weight: 400; }
   .lead { font-size: 16px; line-height: 26px; }
   .stage { margin-top: 44px; }
   .band { height: 460px; border-radius: 22px; }
-  .cap-row { flex-direction: column; gap: 12px; padding-top: 24px; }
-  .cap { font-size: 17px; line-height: 22px; text-align: center; }
+  .cap-row { flex-direction: column; justify-content: flex-start; gap: 12px; width: auto; height: 116px; padding: 24px 24px 0; }
+  .cap { font-size: 17px; line-height: 22px; text-align: center; white-space: normal; }
   .cap span { display: block; }
   .key { width: 120px; height: 36px; }
   .key .kw { left: 10px; bottom: 6px; font-size: 11px; }
@@ -427,6 +435,7 @@ h2 span { color: var(--tail); font-weight: 400; }
   .shot { overflow: hidden; }
   .shot img { width: 160%; height: auto; max-width: none; inset: 0 auto auto 0; }
   .bar .open { display: none; }
+  .bar .share { margin-left: auto; }
   .picker { flex-direction: column; align-items: flex-start; }
   .mmenu { width: auto; left: 12px; }
   .log-l i { width: 54px; }

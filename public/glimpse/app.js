@@ -4,11 +4,11 @@
 
   /* ---------- hero carousel ---------- */
   var SLIDES = [
-    { file: 'README.md', open: 'Open with TextEdit', cap: 'Markdown, set like a book.', tail: 'Contents, callouts, maths and diagrams.' },
-    { file: 'trails.sqlite', open: 'Open', cap: 'A database, without a database app.', tail: 'Every table and view, thousands of rows.' },
-    { file: 'tiles.ts', open: 'Open with Xcode', cap: 'Code the way your editor shows it.', tail: 'Line numbers and real colours.' },
-    { file: 'Atlas-1.4.zip', open: 'Open with Archive Utility', cap: 'Inside the zip, without unzipping.', tail: 'Folders, sizes and dates.' },
-    { file: 'langbiang-scan.ply', open: 'Open', cap: 'A 3D scan you can turn around.', tail: 'Drag to rotate, scroll to zoom.' }
+    { file: 'README.md', open: 'Open with TextEdit', cap: 'Markdown, beautifully set.', tail: 'Contents, callouts, maths.' },
+    { file: 'trails.sqlite', open: 'Open', cap: 'Databases, no app needed.', tail: 'Every table, every row.' },
+    { file: 'tiles.ts', open: 'Open with Xcode', cap: 'Code in real colours.', tail: 'Just like your editor.' },
+    { file: 'Atlas-1.4.zip', open: 'Open with Archive Utility', cap: 'Look inside any zip.', tail: 'No unzipping.' },
+    { file: 'langbiang-scan.ply', open: 'Open', cap: '3D you can spin.', tail: 'Drag to turn it.' }
   ];
   var stage = document.querySelector('[data-stage]');
   if (stage) {
