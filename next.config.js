@@ -14,6 +14,9 @@ const AN_HOST = [{ type: 'host', value: 'an.quyctd.dev' }]
 // grindvocab.quyctd.dev serves the GrindVocab landing + legal pages from /public/grindvocab/.
 const GRINDVOCAB_HOST = [{ type: 'host', value: 'grindvocab.quyctd.dev' }]
 
+// glimpse.quyctd.dev serves the Glimpse landing + legal pages from /public/glimpse/.
+const GLIMPSE_HOST = [{ type: 'host', value: 'glimpse.quyctd.dev' }]
+
 module.exports = {
   reactStrictMode: true,
   async redirects() {
@@ -32,6 +35,7 @@ module.exports = {
         { source: '/', has: TEETHJUDGE_HOST, destination: '/teethjudge/index.html' },
         { source: '/', has: GRINDVOCAB_HOST, destination: '/grindvocab/index.html' },
         { source: '/', has: AN_HOST, destination: '/an/index.html' },
+        { source: '/', has: GLIMPSE_HOST, destination: '/glimpse/index.html' },
       ],
       // afterFiles short-circuits on the first match + filesystem hit, so
       // the catch-all here doesn't double-rewrite paths the explicit rules
@@ -57,12 +61,18 @@ module.exports = {
         { source: '/terms',   has: AN_HOST, destination: '/an/terms.html' },
         { source: '/support', has: AN_HOST, destination: '/an/support.html' },
         { source: '/:path*',  has: AN_HOST, destination: '/an/:path*' },
+        { source: '/privacy', has: GLIMPSE_HOST, destination: '/glimpse/privacy.html' },
+        { source: '/terms',   has: GLIMPSE_HOST, destination: '/glimpse/terms.html' },
+        { source: '/support', has: GLIMPSE_HOST, destination: '/glimpse/support.html' },
+        { source: '/:path*',  has: GLIMPSE_HOST, destination: '/glimpse/:path*' },
         { source: '/wedding', destination: '/wedding/index.html' },
         // Older links to An's pages on the main host.
         { source: '/an', destination: '/an/index.html' },
         { source: '/an/privacy', destination: '/an/privacy.html' },
         { source: '/an/support', destination: '/an/support.html' },
         { source: '/an/terms', destination: '/an/terms.html' },
+        // Glimpse on the main host, for sharing before the subdomain is live.
+        { source: '/glimpse', destination: '/glimpse/index.html' },
       ],
       fallback: [],
     }

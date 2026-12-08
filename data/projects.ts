@@ -11,6 +11,13 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: 'Glimpse',
+    tagline: 'Press Space on anything — Quick Look for 458 file types on Mac.',
+    status: 'soon',
+    icon: '/projects/glimpse.webp',
+    site: 'https://glimpse.quyctd.dev',
+  },
+  {
     name: 'An',
     tagline: 'Shared money for one or two — Living money, what you own, what you owe.',
     status: 'soon',

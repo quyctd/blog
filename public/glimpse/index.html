@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glimpse — press Space on anything</title>
+<meta name="description" content="Glimpse adds Quick Look previews that macOS doesn't have: Markdown, code, notebooks, databases, archives, apps, fonts, 3D models and maps. 458 file types, free, and nothing leaves your Mac.">
+<meta name="theme-color" content="#fbfbfc">
+<link rel="canonical" href="https://glimpse.quyctd.dev/">
+<link rel="icon" href="/glimpse/favicon.png?v=1" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/glimpse/apple-touch-icon.png?v=1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glimpse">
+<meta property="og:url" content="https://glimpse.quyctd.dev/">
+<meta property="og:title" content="Glimpse — press Space on anything">
+<meta property="og:description" content="Quick Look previews for the files Finder can't read. 458 file types, free, offline.">
+<meta property="og:image" content="https://glimpse.quyctd.dev/glimpse/og.png?v=1">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@650&display=swap">
+<link rel="stylesheet" href="/glimpse/styles.css?v=1">
+<script src="/glimpse/types.js?v=1" defer></script>
+<script src="/glimpse/app.js?v=1" defer></script>
+</head>
+<body class="doc">
+
+<header class="top">
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><path d="M 742 512 A 230 230 0 1 1 674.6 349.4" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="512" cy="512" r="78" fill="#fff"/></svg></span>Glimpse</a>
+  <nav aria-label="Sections">
+    <a class="hide-sm" href="#previews">Previews</a>
+    <a class="hide-sm" href="#types">File types</a>
+    <a class="hide-sm" href="#faq">FAQ</a>
+    <button class="find hide-md" type="button" data-find aria-label="Find a file type"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><kbd>⌘K</kbd></button>
+    <a class="btn primary" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out">Get notified</a>
+  </nav>
+</header>
+
+<div class="win">
+
+  <main class="panel" id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow"><span class="dot-on"></span>Quick Look for macOS</div>
+      <h1>Press Space on <span>anything.</span></h1>
+      <p class="lead">Finder’s Quick Look stops at photos and PDFs. <b>Glimpse picks up the rest</b>: Markdown, code, notebooks, databases, archives, apps, fonts, 3D models and maps, read in place the moment you press Space.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.8" y="3.3" width="12.4" height="9.4" rx="1.8"/><path d="m2.4 4.4 5.6 4.3 5.6-4.3"/></svg>Get notified</a>
+        <a class="btn inset" href="#types">Check your file type</a>
+      </div>
+      <div class="meta">
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Free</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>458 file types</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Works offline</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>macOS 15 or later</span>
+      </div>
+
+      <!-- Real previews, captured from the app, rising out of a tinted band. -->
+      <div class="stage" data-stage>
+        <div class="band">
+          <p class="cap" data-cap>Markdown, set like a book. <span>Contents, tables, maths and diagrams.</span></p>
+          <div class="qwin" role="img" aria-label="Glimpse previewing a file" data-win>
+            <div class="bar">
+              <i></i><i></i>
+              <span class="file" data-file>README.md</span>
+              <span class="open" data-open>Open with TextEdit</span>
+              <svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg>
+            </div>
+            <div class="shot">
+              <img class="on" src="/glimpse/shots/readme.webp" alt="A Markdown file rendered with a table of contents, callouts and task lists" width="1600" height="1120">
+              <img src="/glimpse/shots/sqlite.webp" alt="A SQLite database with its tables listed and 600 customer rows" width="1600" height="1120" loading="lazy">
+              <img src="/glimpse/shots/code.webp" alt="A TypeScript file with line numbers and syntax colours" width="1600" height="1120" loading="lazy">
+              <img src="/glimpse/shots/zip.webp" alt="A zip archive listed as a folder tree with sizes" width="1600" height="1120" loading="lazy">
+              <img src="/glimpse/shots/model.webp" alt="A 3D point cloud scan you can rotate" width="1600" height="1120" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="picker">
+          <div class="chips" role="tablist" aria-label="Choose a sample file">
+            <button class="chip" role="tab" aria-selected="true" type="button"><i></i>README.md</button>
+            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>shop.sqlite</button>
+            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>server.ts</button>
+            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>atlas-2026.zip</button>
+            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>scan.ply</button>
+          </div>
+          <div class="player">
+            <div class="dots" aria-hidden="true"><span class="d on"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span></div>
+            <button class="pp" type="button" aria-label="Pause" data-pp><svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Previews you get -->
+    <section class="sec" id="previews">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Previews</div>
+          <h2>Every file, readable. <span>Open nothing, install nothing, convert nothing.</span></h2>
+        </div>
+        <small>Shown exactly as Glimpse draws them</small>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">analysis.ipynb</span><span class="open">Open</span></div><img src="/glimpse/shots/notebook.webp" alt="A Jupyter notebook with code cells, outputs, a table and an error" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28"><rect x="2" y="6" width="24" height="16" rx="4" fill="currentColor"/><path d="M7 18v-8l3 4 3-4v8M17 10v8M14.5 15.5 17 18l2.5-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Documents</b><small>Notebooks, LaTeX, Markdown and EPUB, rendered.</small></div></div>
+        </article>
+        <article class="card">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">fix-port.diff</span><span class="open">Open</span></div><img src="/glimpse/shots/diff.webp" alt="A diff with three changed files, additions in green and removals in red" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-6 6 6 6M19 8l6 6-6 6M16 5l-4 18"/></svg></span><div><b>Code and diffs</b><small>268 languages and configs, in real colours.</small></div></div>
+        </article>
+        <article class="card">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">Demo.ipa</span><span class="open">Open</span></div><img src="/glimpse/shots/ipa.webp" alt="An iPhone app package showing its version, devices and signature" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M14 2.5 24.5 8.3v11.4L14 25.5 3.5 19.7V8.3z"/><path d="M3.5 8.3 14 14l10.5-5.7M14 14v11.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg></span><div><b>Apps and installers</b><small>What’s inside an .ipa, .apk, .pkg or .dmg.</small></div></div>
+        </article>
+        <article class="card">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">KaTeX_Main-Regular.woff2</span><span class="open">Open</span></div><img src="/glimpse/shots/font.webp" alt="A web font set in itself at several sizes" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 23 12.5 5h3L23 23M8.5 16h11"/></svg></span><div><b>Fonts</b><small>Web fonts too, set in themselves.</small></div></div>
+        </article>
+        <article class="card">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">vietnam.geojson</span><span class="open">Open</span></div><img src="/glimpse/shots/map.webp" alt="A GeoJSON file drawn as shapes, a route and points with a layer list" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7 10 4.5l8 3 6.5-2.5v15.5L18 23l-8-3-6.5 2.5z"/><path d="M10 4.5V20M18 7.5V23"/></svg></span><div><b>Maps and 3D</b><small>GeoJSON, GPX, KML, point clouds and models.</small></div></div>
+        </article>
+        <article class="card">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">sales.csv</span><span class="open">Open</span></div><img src="/glimpse/shots/csv.webp" alt="A CSV file as a table with typed columns" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28"><ellipse cx="14" cy="7" rx="10" ry="3.6" fill="currentColor"/><path d="M4 7v14c0 2 4.5 3.6 10 3.6S24 23 24 21V7c0 2-4.5 3.6-10 3.6S4 9 4 7z" fill="currentColor"/><path d="M4 14c0 2 4.5 3.6 10 3.6S24 16 24 14" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span><div><b>Data</b><small>CSV, SQLite, Parquet and spreadsheets as tables.</small></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- File types -->
+    <section class="sec" id="types">
+      <div class="eyebrow">File types</div>
+      <h2>458 file types. <span>Type yours to see if Glimpse reads it.</span></h2>
+      <label class="typer">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+        <input type="search" placeholder="Try sqlite, ipynb, glb or epub" autocomplete="off" spellcheck="false" aria-label="Find a file type" data-q>
+        <kbd>⌘K</kbd>
+      </label>
+      <p class="answer" aria-live="polite" data-answer></p>
+      <div class="tiles" data-tiles></div>
+      <p class="note">Photos, PDFs, audio and video already preview well in Quick Look, so Glimpse leaves them to macOS.</p>
+    </section>
+
+    <!-- Quiet by design -->
+    <section class="sec" id="quiet">
+      <div class="eyebrow">Quiet by design</div>
+      <h2>It shows up when you press Space. <span>The rest of the time, you won’t notice it.</span></h2>
+      <div class="feats">
+        <div class="feat">
+          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M6.8 9V6.5a3.2 3.2 0 0 1 6.4 0V9"/></svg></span>
+          <b>Your files stay on your Mac</b>
+          <p>Every preview is drawn on your Mac. No account, no tracking, and it works with Wi-Fi off.</p>
+        </div>
+        <div class="feat">
+          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="3" width="15" height="3.2" rx="1"/><path d="M6 10h8M6 13.5h5"/></svg></span>
+          <b>Lives in the menu bar</b>
+          <p>Starts quietly at login and keeps your recent previews one click away, including files your coding agent just edited.</p>
+        </div>
+        <div class="feat">
+          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg></span>
+          <b>Calendar invites and contacts</b>
+          <p>Press Space on an .ics or .vcf in Finder and read the event or card, instead of a wall of text.</p>
+        </div>
+        <div class="feat">
+          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m6 8 2.5 2L6 12M10.5 12.5H14"/></svg></span>
+          <b>From Terminal, too</b>
+          <p>Run <code>glimpse README.md</code> and the same preview opens in a window.</p>
+        </div>
+        <div class="feat">
+          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h12M4 14h12"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="13" cy="14" r="2" fill="#fff"/></svg></span>
+          <b>Yours to tune</b>
+          <p>Pick code themes and fonts, set how Markdown reads, and switch off any group of file types you’d rather leave to macOS.</p>
+        </div>
+        <div class="feat">
+          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/></svg></span>
+          <b>Fast with big files</b>
+          <p>Logs and text files tens of megabytes long open in a blink, without the spinning wheel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="faq">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions, answered. <span>Anything else, just ask.</span></h2>
+      <div class="faq">
+        <details><summary>When can I get Glimpse?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+          <p>Soon. Glimpse is being polished for its first public release. Tap <a href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out">Get notified</a> and you’ll hear the day it’s out.</p></details>
+        <details><summary>Is it free?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+          <p>Yes. No trial, no subscription, no ads.</p></details>
+        <details><summary>Does it replace Quick Look?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+          <p>No, it adds to it. You still press Space in Finder as always. Glimpse steps in only for files macOS can’t show well, and you can hand any group of file types back to Apple’s viewer in Settings.</p></details>
+        <details><summary>Do my files leave my Mac?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+          <p>Never. Glimpse reads files on your Mac and draws the preview there. It doesn’t upload anything, and it has no analytics. Read the <a href="/privacy">privacy policy</a>.</p></details>
+        <details><summary>Which Macs does it run on?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+          <p>Any Mac on macOS 15 Sequoia or later.</p></details>
+        <details><summary>Why does it ask for Accessibility access?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+          <p>Only for calendar invites, contacts and very large text files. macOS keeps those for its own viewers, so Glimpse watches for Space while Finder is in front to show them. It’s optional; everything else works without it.</p></details>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing">
+      <span class="logo" role="img" aria-label="Glimpse icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M 742 512 A 230 230 0 1 1 674.6 349.4" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="512" cy="512" r="78" fill="#fff"/></svg></span>
+      <h2>Look first, <span>then open.</span></h2>
+      <p>Glimpse is free and coming soon to macOS. Leave your email and you’ll hear the day it’s out.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out">Get notified</a>
+        <a class="btn inset" href="https://www.quyctd.dev/#apps">More apps</a>
+      </div>
+    </section>
+
+    <footer class="pfoot">
+      <span>© 2026 Dinh Quy · Glimpse</span>
+      <nav><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.quyctd.dev">quyctd.dev</a></nav>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
