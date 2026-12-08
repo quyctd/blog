@@ -18,11 +18,11 @@ export const projects: Project[] = [
     site: 'https://glimpse.quyctd.dev',
   },
   {
-    name: 'An',
-    tagline: 'Shared money for one or two — Living money, what you own, what you owe.',
+    name: 'Đồng',
+    tagline: 'Shared money for the whole household — Living money, what you own, what you owe.',
     status: 'soon',
-    icon: '/projects/an.webp',
-    site: 'https://an.quyctd.dev',
+    icon: '/projects/dong.webp',
+    site: 'https://dong.quyctd.dev',
   },
   {
     name: 'Allyup',

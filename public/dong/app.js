@@ -19,6 +19,6 @@
     if (!e.target.closest('.lang')) return;
     lang = lang === 'vi' ? 'en' : 'vi';
     apply(lang);
-    try { localStorage.setItem('an-lang', lang); } catch (err) {}
+    try { localStorage.setItem('dong-lang', lang); } catch (err) {}
   });
 })();

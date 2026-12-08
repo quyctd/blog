@@ -8,7 +8,11 @@ const ICHI_HOST = [{ type: 'host', value: 'ichi.quyctd.dev' }]
 // teethjudge.quyctd.dev serves the TeethJudge landing + legal pages from /public/teethjudge/.
 const TEETHJUDGE_HOST = [{ type: 'host', value: 'teethjudge.quyctd.dev' }]
 
-// an.quyctd.dev serves the An landing + legal pages from /public/an/.
+// dong.quyctd.dev serves the Đồng landing + legal pages from /public/dong/.
+const DONG_HOST = [{ type: 'host', value: 'dong.quyctd.dev' }]
+
+// an.quyctd.dev was Đồng's first domain (the app was called An); it now
+// redirects there permanently so old links and App Store URLs keep working.
 const AN_HOST = [{ type: 'host', value: 'an.quyctd.dev' }]
 
 // grindvocab.quyctd.dev serves the GrindVocab landing + legal pages from /public/grindvocab/.
@@ -23,6 +27,10 @@ module.exports = {
     return [
       { source: '/my-wedding', destination: '/wedding', permanent: false },
       { source: '/projects', destination: '/#apps', permanent: false },
+      { source: '/:path*', has: AN_HOST, destination: 'https://dong.quyctd.dev/:path*', permanent: true },
+      // Older links to Đồng's pages on the main host, from when it was An.
+      { source: '/an', destination: '/dong', permanent: true },
+      { source: '/an/:path*', destination: '/dong/:path*', permanent: true },
     ]
   },
   async rewrites() {
@@ -34,7 +42,7 @@ module.exports = {
         { source: '/', has: ICHI_HOST, destination: '/ichi/index.html' },
         { source: '/', has: TEETHJUDGE_HOST, destination: '/teethjudge/index.html' },
         { source: '/', has: GRINDVOCAB_HOST, destination: '/grindvocab/index.html' },
-        { source: '/', has: AN_HOST, destination: '/an/index.html' },
+        { source: '/', has: DONG_HOST, destination: '/dong/index.html' },
         { source: '/', has: GLIMPSE_HOST, destination: '/glimpse/index.html' },
       ],
       // afterFiles short-circuits on the first match + filesystem hit, so
@@ -57,20 +65,20 @@ module.exports = {
         { source: '/terms',   has: GRINDVOCAB_HOST, destination: '/grindvocab/terms.html' },
         { source: '/support', has: GRINDVOCAB_HOST, destination: '/grindvocab/support.html' },
         { source: '/:path*',  has: GRINDVOCAB_HOST, destination: '/grindvocab/:path*' },
-        { source: '/privacy', has: AN_HOST, destination: '/an/privacy.html' },
-        { source: '/terms',   has: AN_HOST, destination: '/an/terms.html' },
-        { source: '/support', has: AN_HOST, destination: '/an/support.html' },
-        { source: '/:path*',  has: AN_HOST, destination: '/an/:path*' },
+        { source: '/privacy', has: DONG_HOST, destination: '/dong/privacy.html' },
+        { source: '/terms',   has: DONG_HOST, destination: '/dong/terms.html' },
+        { source: '/support', has: DONG_HOST, destination: '/dong/support.html' },
+        { source: '/:path*',  has: DONG_HOST, destination: '/dong/:path*' },
         { source: '/privacy', has: GLIMPSE_HOST, destination: '/glimpse/privacy.html' },
         { source: '/terms',   has: GLIMPSE_HOST, destination: '/glimpse/terms.html' },
         { source: '/support', has: GLIMPSE_HOST, destination: '/glimpse/support.html' },
         { source: '/:path*',  has: GLIMPSE_HOST, destination: '/glimpse/:path*' },
         { source: '/wedding', destination: '/wedding/index.html' },
-        // Older links to An's pages on the main host.
-        { source: '/an', destination: '/an/index.html' },
-        { source: '/an/privacy', destination: '/an/privacy.html' },
-        { source: '/an/support', destination: '/an/support.html' },
-        { source: '/an/terms', destination: '/an/terms.html' },
+        // Đồng's pages on the main host.
+        { source: '/dong', destination: '/dong/index.html' },
+        { source: '/dong/privacy', destination: '/dong/privacy.html' },
+        { source: '/dong/support', destination: '/dong/support.html' },
+        { source: '/dong/terms', destination: '/dong/terms.html' },
         // Glimpse on the main host, for sharing before the subdomain is live.
         { source: '/glimpse', destination: '/glimpse/index.html' },
       ],
