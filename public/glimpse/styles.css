@@ -59,7 +59,7 @@ button { font: inherit; color: inherit; }
 kbd { font: 500 11px/1 var(--mono); background: var(--inset); color: var(--ink-body); border-radius: 6px; padding: 5px 6px; }
 
 .win { max-width: 1200px; margin: 0 auto; padding: 0 12px 12px; }
-.panel { min-width: 0; background: #fff; border-radius: 28px; box-shadow: 0 0 0 1px var(--line); padding: 72px 56px 40px; }
+.panel { min-width: 0; background: #fff; border-radius: 28px; padding: 72px 56px 40px; }
 
 .eyebrow { font: 500 11px/16px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
 
