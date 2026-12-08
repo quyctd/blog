@@ -2,6 +2,91 @@
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- headline: "Space" presses with the demo's key; the last word names what the demo opens ---------- */
+  (function () {
+    var sp = document.querySelector('[data-hl-sp]'), word = document.querySelector('[data-hl-word]'), box = document.querySelector('[data-hl-in]'), bar = document.querySelector('[data-hl-bar]');
+    if (!sp || !word || !box || !word.animate) return;
+    // One word per demo file. The Markdown slide keeps the tagline's own word, so each cycle starts and ends on "anything."
+    var WORDS = ['anything.', 'databases.', 'code.', 'zips.', '3D scans.'];
+    var LIT = '#1f9cf5', GREY = getComputedStyle(box.querySelector('.hl-clip')).color, BAR = '#d6d9de';
+
+    // Springs as CSS linear(), from a damping ratio and a response time in seconds.
+    function spring(damping, response) {
+      var w0 = 2 * Math.PI / response, wd = w0 * Math.sqrt(Math.max(1e-6, 1 - damping * damping));
+      function x(t) {
+        if (damping >= 1) { return 1 - (1 + w0 * t) * Math.exp(-w0 * t); }
+        return 1 - Math.exp(-damping * w0 * t) * (Math.cos(wd * t) + (damping * w0 / wd) * Math.sin(wd * t));
+      }
+      var T = 0;
+      for (var t = 0; t < 4; t += 0.005) { if (Math.abs(x(t) - 1) > 0.001) { T = t; } }
+      T += 0.02;
+      var pts = [];
+      for (var k = 0; k <= 60; k++) { pts.push(x(T * k / 60).toFixed(4)); }
+      return { easing: 'linear(' + pts.join(',') + ')', duration: Math.round(T * 1000) };
+    }
+    var KEY_UP = spring(0.55, 0.32), WIDTH = spring(0.9, 0.42), IN = spring(0.78, 0.46);
+
+    function layer(text) {
+      var el = document.createElement('span'); el.className = 'hl-clip';
+      var list = text.split('').map(function (c) { var ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c === ' ' ? ' ' : c; el.appendChild(ch); return ch; });
+      box.insertBefore(el, bar);
+      return { el: el, chars: list };
+    }
+    var first = box.querySelector('.hl-clip');
+    first.remove();
+    var current = layer(WORDS[0]), index = 0;
+
+    // Keep room for the longest word, so the line never reflows while the words change.
+    function reserve() {
+      var probe = document.createElement('span');
+      probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap';
+      word.appendChild(probe);
+      var w = 0;
+      WORDS.forEach(function (t) { probe.textContent = t; w = Math.max(w, probe.getBoundingClientRect().width); });
+      probe.remove();
+      word.style.minWidth = Math.ceil(w) + 'px';
+    }
+    reserve();
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(reserve); }
+    addEventListener('resize', reserve);
+
+    function press() {
+      [[sp, 'translateY(.07em) scaleY(.95)'], [bar, 'translateY(.045em)']].forEach(function (pair) {
+        var el = pair[0], down = pair[1];
+        el.animate([{ transform: 'none' }, { transform: down }], { duration: 70, easing: 'cubic-bezier(.3,0,.6,1)', fill: 'forwards' }).finished.then(function () {
+          el.animate([{ transform: down }, { transform: 'none' }], { duration: KEY_UP.duration, easing: KEY_UP.easing, fill: 'forwards' });
+        }, function () {});
+      });
+      bar.animate([{ borderColor: BAR }, { borderColor: '#33bfff', offset: .15 }, { borderColor: '#33bfff', offset: .5 }, { borderColor: BAR }], { duration: 1400, easing: 'ease' });
+    }
+
+    window.glimpseHeadline = function (i, bySpace) {
+      if (reduce) { return; }
+      if (bySpace) { press(); }
+      i = i % WORDS.length;
+      if (i === index) { return; }
+      index = i;
+      // The old word rolls up and out of its own layer; the new one rolls in from below in blue, then settles to grey.
+      var old = current, from = box.getBoundingClientRect().width;
+      old.el.classList.add('gone');
+      var outs = old.chars.map(function (ch, k) {
+        return ch.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-.6em)', opacity: 0, filter: 'blur(3px)' }],
+          { duration: 200, delay: k * 12, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+      });
+      Promise.all(outs.map(function (a) { return a.finished; })).then(function () { old.el.remove(); }, function () { old.el.remove(); });
+      current = layer(WORDS[i]);
+      box.getAnimations().forEach(function (a) { a.cancel(); });
+      var to = box.getBoundingClientRect().width;
+      box.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: WIDTH.duration, easing: WIDTH.easing });
+      var lead = 80 + old.chars.length * 6;
+      current.chars.forEach(function (ch, k) {
+        ch.animate([{ transform: 'translateY(.7em)', opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }],
+          { duration: IN.duration, delay: lead + k * 22, easing: IN.easing, fill: 'backwards' });
+        ch.animate([{ color: LIT }, { color: LIT, offset: .45 }, { color: GREY }], { duration: 1500, delay: lead + k * 22, easing: 'ease', fill: 'backwards' });
+      });
+    };
+  })();
+
   /* ---------- hero carousel ---------- */
   var SLIDES = [
     { file: 'README.md', open: 'Open with TextEdit', cap: 'Markdown, beautifully set.', tail: 'Contents, callouts, maths.' },
@@ -41,6 +126,7 @@
         var rising = win.getAnimations && win.getAnimations().some(function (a) { return a.animationName === 'pop'; });
         if (!rising) { win.classList.remove('pop'); void win.offsetWidth; win.classList.add('pop'); }
       }
+      if (!first && window.glimpseHeadline) { window.glimpseHeadline(cur, bySpace); }
       first = false;
       for (var k = 0; k < imgs.length; k++) {
         imgs[k].classList.toggle('on', k === cur);
@@ -187,6 +273,28 @@
   document.addEventListener('keydown', function (e) {
     if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); focusFinder(); }
     if (e.key === 'Escape' && document.activeElement === q) { q.value = ''; render(''); q.blur(); }
+  });
+
+  /* ---------- download: copy the Homebrew command; after a click, say what to do next ---------- */
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    var t = null, live = b.querySelector('.copied');
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      var ok = function () {
+        b.classList.add('done'); if (live) { live.textContent = 'Copied'; }
+        clearTimeout(t); t = setTimeout(function () { b.classList.remove('done'); if (live) { live.textContent = ''; } }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, function () {}); }
+      else { var r = document.createRange(); r.selectNodeContents(b.querySelector('code')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    });
+  });
+  document.querySelectorAll('[data-dl]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      document.querySelectorAll('[data-dl-meta]').forEach(function (m) {
+        m.textContent = 'Downloading. Open the file and drag Glimpse into Applications.';
+        m.classList.add('go');
+      });
+    });
   });
 
   /* ---------- top bar: mark the section in view ---------- */

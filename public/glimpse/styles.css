@@ -72,8 +72,17 @@ kbd { font: 500 11px/1 var(--mono); background: var(--inset); color: var(--ink-b
 
 /* ---------- hero ---------- */
 h1 { margin: 0; max-width: 1000px; font: 650 86px/82px var(--display); letter-spacing: -0.035em; }
-h1 span { color: var(--ink-faint); }
-.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 34px; }
+/* Headline: "Space" presses with the demo's key; the last word names the file the demo opens, on a space bar */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hl-sp { display: inline-block; transform-origin: 50% 100%; }
+.hl-tail { white-space: nowrap; }
+.hl-word { display: inline-block; text-align: left; }
+.hl-in { position: relative; display: inline-block; vertical-align: bottom; }
+.hl-clip { display: block; color: var(--ink-faint); clip-path: inset(-.14em -1em -.24em -1em); }
+.hl-clip.gone { position: absolute; left: 0; top: 0; pointer-events: none; }
+.hl-clip .ch { display: inline-block; }
+.hl-bar { position: absolute; left: .03em; right: .06em; bottom: -.17em; height: .12em; border: .042em solid #d6d9de; border-top: 0; border-radius: 0 0 .06em .06em; }
+.hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; margin-top: 34px; }
 .lead { margin: 0; max-width: 540px; font: 400 17px/27.7px var(--sans); color: var(--ink-soft); }
 .lead b { color: var(--ink); font-weight: 500; }
 .hero-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; }
@@ -462,3 +471,39 @@ h2 span { color: var(--tail); font-weight: 400; }
 .pfoot nav a { white-space: nowrap; }
 @media (max-width: 520px) { .closing .kofi .opt { display: none; } }
 @media (prefers-reduced-motion: reduce) { .closing .kofi img { transition: none; } }
+
+/* Download: Homebrew command you can copy, and the line under each download button */
+.brew { position: relative; display: inline-flex; align-items: center; gap: 10px; max-width: 100%; height: 40px; margin-top: 12px; padding: 0 12px 0 14px; border: 0; border-radius: 10px;
+  background: var(--inset); color: var(--ink); font: 400 12.5px/1 var(--mono); cursor: pointer; transition: background-color 150ms var(--ease); }
+.brew:hover { background: #e9eaee; }
+.brew:active { background: #dfe1e6; }
+.brew .ps { color: var(--accent-ink); }
+.brew code { font: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brew svg { flex: none; width: 15px; height: 15px; color: var(--ink-soft); }
+.brew .ic-ok { display: none; color: var(--accent-ink); }
+.brew.done .ic-copy { display: none; }
+.brew.done .ic-ok { display: block; }
+.brew .copied { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.closing .brew { margin-top: 14px; background: #fff; box-shadow: var(--ring); }
+.closing .brew:hover { background: #fafafa; }
+.closing .dl-meta { margin-top: 12px; font-size: 12.5px; line-height: 18px; color: var(--ink-soft); }
+.dl-meta.go { color: var(--ink-body); }
+.faq p + p { margin-top: -10px; }
+.faq code { font: 400 13px/1 var(--mono); background: var(--inset); border-radius: 5px; padding: 2px 6px; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .brew { font-size: 11.5px; gap: 8px; padding: 0 10px 0 12px; }
+  .closing .brew { font-size: 11px; gap: 6px; padding: 0 10px; }
+  .closing .brew .ps { display: none; }
+  .closing { padding-left: 14px; padding-right: 14px; }
+}
+.hero-side { max-width: 100%; min-width: 0; }
+.brew code { min-width: 0; }
+@media (max-width: 380px) { .brew, .closing .brew { font-size: 10.5px; } .hero .brew .ps { display: none; } .closing { padding-left: 8px; padding-right: 8px; } }
+
+/* Hero: the download sits under the intro, in the line of reading */
+.hero-row { flex-direction: column; align-items: flex-start; gap: 30px; margin-top: 30px; }
+.hero-side { align-items: flex-start; }
+.hero .actions .btn { height: 46px; padding: 0 20px; font-size: 15px; border-radius: 12px; }
+.hero .actions .btn svg { width: 16px; height: 16px; }
+.hero .brew { margin-top: 14px; }
+@media (max-width: 900px) { .hero .actions .btn { height: 44px; padding: 0 18px; } }

@@ -31,6 +31,9 @@ module.exports = {
       // Older links to Đồng's pages on the main host, from when it was An.
       { source: '/an', destination: '/dong', permanent: true },
       { source: '/an/:path*', destination: '/dong/:path*', permanent: true },
+      // A short link that always fetches the current Glimpse installer; bump it with each release.
+      { source: '/download', has: GLIMPSE_HOST, destination: '/glimpse/download/Glimpse-1.0.0.dmg', permanent: false },
+      { source: '/glimpse/download', destination: '/glimpse/download/Glimpse-1.0.0.dmg', permanent: false },
     ]
   },
   async rewrites() {
