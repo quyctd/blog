@@ -34,7 +34,9 @@
       if (!first && !reduce && key) {
         key.classList.add('down');
         setTimeout(function () { key.classList.remove('down'); }, 160);
-        win.classList.remove('pop'); void win.offsetWidth; win.classList.add('pop');
+        // Only start the rise when the last one has finished, so quick picks never snap the window back down.
+        var rising = win.getAnimations && win.getAnimations().some(function (a) { return a.animationName === 'pop'; });
+        if (!rising) { win.classList.remove('pop'); void win.offsetWidth; win.classList.add('pop'); }
       }
       first = false;
       for (var k = 0; k < imgs.length; k++) {
@@ -79,6 +81,22 @@
           show(n);
         }
       });
+    });
+
+    // The space key on the page works: click it, or press Space while the pointer is over the preview.
+    if (key) {
+      key.addEventListener('click', function () { show(cur + 1); });
+    }
+    var over = false;
+    var band = stage.querySelector('.band');
+    band.addEventListener('pointerenter', function () { over = true; });
+    band.addEventListener('pointerleave', function () { over = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== ' ' || !over || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      var t = e.target;
+      if (t && (t.closest('input, textarea, select, [contenteditable]') || (t.closest('button, a, summary') && !t.closest('[data-pick]')))) return;
+      e.preventDefault();
+      show(cur + 1);
     });
 
     // Don't run the carousel while it's off screen.

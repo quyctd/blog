@@ -20,7 +20,6 @@
   --display: "Inter Tight", "Geist", system-ui, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", monospace;
   --ease: cubic-bezier(.4, 0, .2, 1);
-  --spring: cubic-bezier(.2, .9, .25, 1.15);
   color-scheme: light;
 }
 
@@ -98,15 +97,15 @@ h1 span { color: var(--ink-faint); }
 .cap { margin: 0; font: 600 21px/25px var(--sans); letter-spacing: -0.015em; transition: opacity 200ms var(--ease); }
 .cap span { color: var(--tail); font-weight: 400; }
 /* a keycap that presses each time the preview changes */
-.key { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 150px; height: 38px; border-radius: 10px;
+.key { flex: none; display: inline-flex; border: 0; padding: 0; cursor: pointer; align-items: center; justify-content: center; width: 150px; height: 38px; border-radius: 10px;
   background: linear-gradient(#ffffff, #f1f2f5); font: 500 12px/1 var(--sans); letter-spacing: .01em; color: var(--ink-body);
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.10), 0 4px 0 #cfd3da, 0 6px 14px rgba(16,24,40,.12); transform: translateY(-3px);
   transition: transform 90ms var(--ease), box-shadow 90ms var(--ease); }
-.key.down { transform: translateY(1px); background: linear-gradient(#f4f5f7, #eceef1); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0,0,0,.10), 0 0 0 #cfd3da, 0 1px 3px rgba(16,24,40,.08); }
+.key.down, .key:active { transform: translateY(1px); background: linear-gradient(#f4f5f7, #eceef1); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0,0,0,.10), 0 0 0 #cfd3da, 0 1px 3px rgba(16,24,40,.08); }
 
 .qwin { position: absolute; left: 50%; top: 116px; width: min(760px, 70%); transform: translateX(-50%); background: #fff; border-radius: 14px 14px 0 0;
   box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 60px -20px rgba(16,24,40,.25), 0 12px 30px -12px rgba(16,24,40,.12); overflow: hidden; z-index: 1; }
-.qwin.pop { animation: pop 460ms var(--spring); }
+.qwin.pop { animation: pop 420ms cubic-bezier(.2, .8, .2, 1); }
 @keyframes pop { from { transform: translateX(-50%) translateY(18px) scale(.975); opacity: .4; } to { transform: translateX(-50%); opacity: 1; } }
 .bar { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-bottom: 1px solid #f0f1f3; background: linear-gradient(#fbfbfc, #f6f7f8); }
 .bar i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #c9ccd2; }
@@ -123,10 +122,10 @@ h1 span { color: var(--ink-faint); }
   background: none; cursor: pointer; pointer-events: auto; }
 .dfile.right { left: auto; right: var(--x); }
 .dfile .dic { width: 52px; height: 64px; padding: 6px 10px; box-sizing: content-box; border-radius: 10px; filter: drop-shadow(0 4px 8px rgba(16,24,40,.10));
-  transition: background-color 150ms var(--ease), transform 300ms var(--spring); }
+  transition: background-color 150ms var(--ease); }
 .dfile span { max-width: 104px; padding: 3px 7px; border-radius: 5px; font: 500 11.5px/15px var(--sans); color: var(--ink-body); text-align: center;
   overflow-wrap: anywhere; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
-.dfile:hover .dic { transform: translateY(-3px); }
+.dfile:hover .dic { background: rgba(12,13,16,.04); }
 .dfile[aria-selected="true"] .dic { background: rgba(12,13,16,.07); }
 .dfile[aria-selected="true"] span { background: var(--accent); color: #fff; }
 .dfile:focus-visible { outline: none; }
@@ -167,10 +166,8 @@ h2 span { color: var(--tail); font-weight: 400; }
 .card.w5 { grid-column: span 5; }
 .card .mini-band { position: relative; height: 380px; border-radius: 22px; overflow: hidden; background: var(--band); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
 .mini { position: absolute; left: 9%; right: 9%; top: 13%; bottom: 0; background: #fff; border-radius: 12px 12px 0 0;
-  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 48px -18px rgba(16,24,40,.22); overflow: hidden; display: flex; flex-direction: column;
-  transition: transform 400ms var(--spring); }
+  box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 48px -18px rgba(16,24,40,.22); overflow: hidden; display: flex; flex-direction: column; }
 .card.w5 .mini { left: 7%; right: 7%; }
-.card:hover .mini { transform: translateY(-8px); }
 .mini .bar { height: 28px; gap: 5px; padding: 0 10px; flex: none; }
 .mini .bar i { width: 9px; height: 9px; }
 .mini .bar .file { font-size: 11px; margin-left: 4px; }

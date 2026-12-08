@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@650&display=swap">
-<link rel="stylesheet" href="/glimpse/styles.css?v=5">
+<link rel="stylesheet" href="/glimpse/styles.css?v=6">
 <script src="/glimpse/types.js?v=1" defer></script>
-<script src="/glimpse/app.js?v=3" defer></script>
+<script src="/glimpse/app.js?v=4" defer></script>
 </head>
 <body class="doc home">
 
@@ -66,7 +66,7 @@
         <div class="band">
           <div class="rings" aria-hidden="true"></div>
           <div class="cap-row">
-            <span class="key" aria-hidden="true" data-key>space</span>
+            <button class="key" type="button" aria-label="Show the next file" title="Show the next file (Space)" data-key>space</button>
             <p class="cap" data-cap>Markdown, set like a book. <span>Contents, callouts, maths and diagrams.</span></p>
           </div>
 
@@ -117,7 +117,7 @@
             <button class="chip" role="tab" aria-selected="false" type="button" data-pick="3"><i></i>Atlas-1.4.zip</button>
             <button class="chip" role="tab" aria-selected="false" type="button" data-pick="4"><i></i>langbiang-scan.ply</button>
           </div>
-          <p class="hint">Pick a file, or let them play.</p>
+          <p class="hint">Pick a file, press Space, or let them play.</p>
           <div class="player">
             <div class="dots" aria-hidden="true"><span class="d on"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span></div>
             <button class="pp" type="button" aria-label="Pause" data-pp><svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></button>
