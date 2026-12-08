@@ -225,6 +225,7 @@ h2 span { color: var(--tail); font-weight: 400; }
 .ext.hit { background: rgba(51,191,255,.14); color: var(--accent-ink); box-shadow: 0 0 0 1px rgba(51,191,255,.35); }
 .more { padding: 3px 8px; border: 0; border-radius: 6px; background: transparent; font: 400 12px/16px var(--mono); color: var(--ink-soft); cursor: pointer; transition: background-color 150ms var(--ease); }
 .more:hover { background: var(--inset); color: var(--ink); }
+.dl-meta { margin: 12px 0 0; font: 400 12.5px/18px var(--sans); color: var(--ink-soft); }
 .note { margin: 18px 0 0; font: 400 12.5px/18px var(--sans); color: var(--ink-soft); }
 
 /* ---------- features: small drawings of each thing ---------- */

@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Glimpse</title>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Wed, 09 Dec 2026 00:54:07 +0700</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://glimpse.quyctd.dev/download/Glimpse-1.0.0.dmg" length="13632373" type="application/octet-stream" sparkle:edSignature="L/9S/GVXQQGUwDRg+I/r0rpol88nVBgTxNJoROPuD8BwX05DpJaSSk0Ek388j8zrTWwD6MgJy73p3PAV3XszAA=="/>
+        </item>
+    </channel>
+</rss>
