@@ -76,9 +76,7 @@ kbd { font: 500 11px/1 var(--mono); background: var(--inset); color: var(--ink-b
 .btn.inset:active { background: #dfe1e6; }
 
 /* ---------- hero ---------- */
-.hero .eyebrow { display: flex; align-items: center; gap: 8px; }
-.dot-on { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(45,179,252,.16); }
-h1 { margin: 18px 0 0; max-width: 1000px; font: 650 86px/82px var(--display); letter-spacing: -0.055em; }
+h1 { margin: 0; max-width: 1000px; font: 650 86px/82px var(--display); letter-spacing: -0.035em; }
 h1 span { color: var(--ink-faint); }
 .hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-top: 34px; }
 .lead { margin: 0; max-width: 540px; font: 400 17px/27.7px var(--sans); color: var(--ink-soft); }
@@ -416,7 +414,7 @@ h2 span { color: var(--tail); font-weight: 400; }
   .top .btn { height: 36px; padding: 0 14px; font-size: 13.5px; }
   .win { padding: 0 8px 8px; }
   .panel { border-radius: 22px; padding: 48px 24px 28px; }
-  h1 { font-size: 52px; line-height: 52px; letter-spacing: -0.05em; }
+  h1 { font-size: 52px; line-height: 52px; letter-spacing: -0.03em; }
   .lead { font-size: 16px; line-height: 26px; }
   .stage { margin-top: 44px; }
   .band { height: 460px; border-radius: 22px; }
