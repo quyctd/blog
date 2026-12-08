@@ -127,7 +127,12 @@ h1 span { color: var(--ink-faint); }
 .bar i:nth-of-type(3) { margin-right: 2px; }
 .bar .file { margin-left: 8px; font: 600 12.5px/1 var(--sans); color: #2b2e34; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar .open { margin-left: auto; flex: none; font: 500 11.5px/1 var(--sans); color: #2b2e34; background: rgba(232,232,237,.72); padding: 6px 11px; border-radius: 999px; }
-.bar .share { flex: none; width: 15px; height: 15px; margin-left: 8px; color: var(--ink-soft); }
+.bar .share { flex: none; width: 13px; height: 16px; margin-left: 10px; color: var(--ink-soft); }
+/* SF Symbols drawn as masks so they take the text colour. */
+.sf { display: inline-block; background: currentColor; -webkit-mask: var(--sf) center / contain no-repeat; mask: var(--sf) center / contain no-repeat; }
+.sf-share { --sf: url(/glimpse/icons/sf-share.png); }
+.sf-wifi { --sf: url(/glimpse/icons/sf-wifi.png); }
+.sf-battery { --sf: url(/glimpse/icons/sf-battery.png); }
 .shot { position: relative; aspect-ratio: 10 / 7; background: #fff; }
 .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transition: opacity 260ms var(--ease); }
 .shot img.on { opacity: 1; }
@@ -137,7 +142,7 @@ h1 span { color: var(--ink-faint); }
 .dfile { position: absolute; left: var(--x); top: var(--y); width: 104px; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0; border: 0;
   background: none; cursor: pointer; pointer-events: auto; }
 .dfile.right { left: auto; right: var(--x); }
-.dfile .dic { width: 52px; height: 64px; padding: 6px 10px; box-sizing: content-box; border-radius: 10px; filter: drop-shadow(0 4px 8px rgba(16,24,40,.10));
+.dfile .dic { width: 64px; height: 64px; padding: 6px; box-sizing: content-box; border-radius: 10px;
   transition: background-color 150ms var(--ease); }
 .dfile span { max-width: 104px; padding: 3px 7px; border-radius: 5px; font: 500 11.5px/15px var(--sans); color: var(--ink-body); text-align: center;
   overflow-wrap: anywhere; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
@@ -188,7 +193,7 @@ h2 span { color: var(--tail); font-weight: 400; }
 .mini .bar i { width: 9px; height: 9px; }
 .mini .bar .file { font-size: 11px; margin-left: 4px; }
 .mini .bar .open { font-size: 10px; padding: 4px 8px; }
-.mini .bar .share { width: 12px; height: 12px; margin-left: 6px; }
+.mini .bar .share { width: 11px; height: 13px; margin-left: 8px; }
 .mini img { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: top left; }
 .name { margin-top: 20px; }
 .name b { display: block; font: 600 20px/26px var(--sans); letter-spacing: -0.025em; }
@@ -210,7 +215,8 @@ h2 span { color: var(--tail); font-weight: 400; }
 .tile { padding: 20px 22px; background: #fff; border-radius: 20px; box-shadow: var(--ring); }
 .tile[hidden] { display: none; }
 .tile-head { display: flex; align-items: center; gap: 14px; }
-.tile-head .tg { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--band); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
+.tile-head .tg { flex: none; width: 40px; height: 40px; display: grid; place-items: center; }
+.tile-head .tg img { width: 40px; height: 40px; }
 .tile-head svg { width: 22px; height: 22px; color: var(--ink); }
 .tile-head b { font: 500 16px/20px var(--sans); letter-spacing: -0.01em; }
 .tile-head em { margin-left: auto; font: 400 12.5px/1 var(--mono); font-style: normal; color: var(--ink-faint); }
@@ -241,7 +247,9 @@ h2 span { color: var(--tail); font-weight: 400; }
 .mb-ic { display: grid; place-items: center; width: 26px; height: 20px; border-radius: 5px; }
 .mb-ic svg { width: 16px; height: 16px; border-radius: 4px; background: var(--ink); }
 .mb-ic.on { background: rgba(12,13,16,.1); }
-.mb-sys { height: 13px; width: auto; color: var(--ink); }
+.mb-sys { flex: none; height: 13px; color: var(--ink); }
+.mb-sys.sf-wifi { width: 18px; }
+.mb-sys.sf-battery { width: 25px; height: 12px; }
 .mmenu { position: absolute; top: 34px; right: 108px; width: 270px; padding: 6px; border-radius: 12px; background: rgba(255,255,255,.92);
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 18px 40px -12px rgba(16,24,40,.25); }
 .mm-h { padding: 6px 9px 4px; font: 600 11px/14px var(--sans); color: var(--ink-faint); }
@@ -249,7 +257,7 @@ h2 span { color: var(--tail); font-weight: 400; }
 .mm-r em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--ink-faint); }
 .mm-r.sel { background: var(--accent); color: #fff; }
 .mm-r.sel em { color: rgba(255,255,255,.8); }
-.mm-f { width: 12px; height: 15px; flex: none; }
+.mm-f { width: 16px; height: 16px; flex: none; }
 .mm-s { height: 1px; margin: 5px 9px; background: rgba(0,0,0,.08); }
 
 /* calendar invite */

@@ -113,16 +113,8 @@
   }
 
   /* ---------- file-type finder ---------- */
-  var GLYPH = {
-    Documents: '<svg viewBox="0 0 28 28"><rect x="2" y="6" width="24" height="16" rx="4" fill="currentColor"/><path d="M7 18v-8l3 4 3-4v8M17 10v8M14.5 15.5 17 18l2.5-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    Code: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-6 6 6 6M19 8l6 6-6 6M16 5l-4 18"/></svg>',
-    Data: '<svg viewBox="0 0 28 28"><ellipse cx="14" cy="7" rx="10" ry="3.6" fill="currentColor"/><path d="M4 7v14c0 2 4.5 3.6 10 3.6S24 23 24 21V7c0 2-4.5 3.6-10 3.6S4 9 4 7z" fill="currentColor"/><path d="M4 14c0 2 4.5 3.6 10 3.6S24 16 24 14" stroke="#fff" stroke-width="1.6" fill="none"/></svg>',
-    Archives: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="5" width="20" height="6" rx="1.5"/><path d="M5.5 11v12h17V11M11 15.5h6"/></svg>',
-    Apps: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="5"/><path d="M10 18.5 14 9.5l4 9M11.5 15.5h5" stroke-linecap="round"/></svg>',
-    Models: '<svg viewBox="0 0 28 28" fill="currentColor"><path d="M14 2.5 24.5 8.3v11.4L14 25.5 3.5 19.7V8.3z"/><path d="M3.5 8.3 14 14l10.5-5.7M14 14v11.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>',
-    Maps: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7 10 4.5l8 3 6.5-2.5v15.5L18 23l-8-3-6.5 2.5z"/><path d="M10 4.5V20M18 7.5V23"/></svg>',
-    Media: '<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 23 12.5 5h3L23 23M8.5 16h11"/></svg>'
-  };
+  // Real macOS file icons, one per group.
+  var GLYPH = { Documents: 'md', Code: 'ts', Data: 'sqlite', Archives: 'zip', Apps: 'ipa', Models: 'ply', Maps: 'kml', Media: 'font' };
   var SHORT = { 'Apps, Installers and Disk Images': 'Apps and installers', '3D Models and Point Clouds': '3D models', 'Fonts, SVG and Subtitles': 'Fonts, SVG and subtitles', 'Code and Text': 'Code and text' };
   var SHOWN = 14;
   // File types people often ask about that macOS already previews itself.
@@ -134,7 +126,7 @@
   var groups = window.GLIMPSE_TYPES || [];
   var open = {};
 
-  function glyph(id) { return GLYPH[id] || GLYPH.Documents; }
+  function glyph(id) { return '<img src="/glimpse/icons/' + (GLYPH[id] || 'md') + '.png" alt="" width="40" height="40">'; }
 
   function render(term) {
     term = (term || '').trim().toLowerCase().replace(/^\*?\./, '');

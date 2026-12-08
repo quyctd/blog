@@ -19,16 +19,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@650&display=swap">
-<link rel="stylesheet" href="/glimpse/styles.css?v=10">
+<link rel="stylesheet" href="/glimpse/styles.css?v=11">
 <script src="/glimpse/types.js?v=1" defer></script>
-<script src="/glimpse/app.js?v=7" defer></script>
+<script src="/glimpse/app.js?v=8" defer></script>
 </head>
 <body class="doc home">
 
-<!-- Shared drawings: a document page, and the Glimpse mark. -->
+<!-- Shared drawing: the Glimpse mark. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="page" viewBox="0 0 52 64"><path d="M7 .75h26.6L51.25 18.4V57A6.25 6.25 0 0 1 45 63.25H7A6.25 6.25 0 0 1 .75 57V7A6.25 6.25 0 0 1 7 .75z" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="1.5"/><path d="M33.6.75V12a6.4 6.4 0 0 0 6.4 6.4h11.25" fill="#f3f4f6" stroke="rgba(0,0,0,.14)" stroke-width="1.5" stroke-linejoin="round"/></symbol>
     <symbol id="mark" viewBox="0 0 1024 1024"><path d="M 742 512 A 230 230 0 1 1 674.6 349.4" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="512" cy="512" r="78" fill="#fff"/></symbol>
   </defs>
 </svg>
@@ -72,23 +71,23 @@
 
           <div class="desk" role="tablist" aria-label="Choose a sample file">
             <button class="dfile" style="--x:6%;--y:150px" role="tab" aria-selected="true" type="button" data-pick="0">
-              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="M11 25h18M11 31h28M11 36h24M11 41h28" stroke="#9a9ea6" stroke-width="2.4" stroke-linecap="round"/><path d="M11 25h18" stroke="#0c0d10" stroke-width="3.2" stroke-linecap="round"/><rect x="9" y="48" width="22" height="10" rx="3" fill="#0c0d10"/><text x="20" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">MD</text></svg>
+              <img class="dic" src="/glimpse/icons/md.png" alt="" width="64" height="64">
               <span>README.md</span>
             </button>
             <button class="dfile" style="--x:3%;--y:300px" role="tab" aria-selected="false" type="button" data-pick="1">
-              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><ellipse cx="25" cy="24" rx="11" ry="4" fill="#0c0d10"/><path d="M14 24v13c0 2.2 4.9 4 11 4s11-1.8 11-4V24c0 2.2-4.9 4-11 4s-11-1.8-11-4z" fill="#3f434b"/><path d="M14 30.5c0 2.2 4.9 4 11 4s11-1.8 11-4" stroke="#fff" stroke-width="1.4" fill="none"/><rect x="9" y="48" width="26" height="10" rx="3" fill="#0c0d10"/><text x="22" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">SQL</text></svg>
+              <img class="dic" src="/glimpse/icons/sqlite.png" alt="" width="64" height="64">
               <span>trails.sqlite</span>
             </button>
             <button class="dfile" style="--x:7%;--y:450px" role="tab" aria-selected="false" type="button" data-pick="2">
-              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="m19 23-6 7 6 7M31 23l6 7-6 7M27.5 20.5l-4 19" stroke="#0c0d10" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="48" width="18" height="10" rx="3" fill="#0c0d10"/><text x="18" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">TS</text></svg>
+              <img class="dic" src="/glimpse/icons/ts.png" alt="" width="64" height="64">
               <span>tiles.ts</span>
             </button>
             <button class="dfile right" style="--x:5%;--y:200px" role="tab" aria-selected="false" type="button" data-pick="3">
-              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="M22 4h4M26 8h4M22 12h4M26 16h4M22 20h4M26 24h4" stroke="#3f434b" stroke-width="2.6"/><rect x="21.5" y="28" width="9" height="13" rx="2.6" fill="#0c0d10"/><rect x="24.5" y="33" width="3" height="5" rx="1.2" fill="#fff"/><rect x="9" y="48" width="22" height="10" rx="3" fill="#0c0d10"/><text x="20" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">ZIP</text></svg>
+              <img class="dic" src="/glimpse/icons/zip.png" alt="" width="64" height="64">
               <span>Atlas-1.4.zip</span>
             </button>
             <button class="dfile right" style="--x:3%;--y:380px" role="tab" aria-selected="false" type="button" data-pick="4">
-              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="M25 19 36 25v12l-11 6-11-6V25z" fill="#0c0d10"/><path d="M14 25l11 6 11-6M25 31v12" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/><rect x="9" y="48" width="22" height="10" rx="3" fill="#0c0d10"/><text x="20" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">PLY</text></svg>
+              <img class="dic" src="/glimpse/icons/ply.png" alt="" width="64" height="64">
               <span>langbiang-scan.ply</span>
             </button>
           </div>
@@ -98,7 +97,7 @@
               <i></i><i></i><i></i>
               <span class="file" data-file>README.md</span>
               <span class="open" data-open>Open with TextEdit</span>
-              <svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg>
+              <span class="share sf sf-share" aria-hidden="true"></span>
             </div>
             <div class="shot">
               <img class="on" src="/glimpse/shots/readme.webp" alt="A Markdown README rendered with a table of contents, a note callout and a feature list" width="1600" height="1120">
@@ -131,27 +130,27 @@
       <h2>Real previews, <span>drawn by Glimpse.</span></h2>
       <div class="bento">
         <article class="card w7">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">elevation.ipynb</span><span class="open">Open</span><svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg></div><img src="/glimpse/shots/notebook.webp" alt="A Jupyter notebook with a results table and an elevation chart" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">elevation.ipynb</span><span class="open">Open</span><span class="share sf sf-share" aria-hidden="true"></span></div><img src="/glimpse/shots/notebook.webp" alt="A Jupyter notebook with a results table and an elevation chart" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><div><b>Documents</b><small>Notebooks, LaTeX, Markdown, EPUB.</small></div></div>
         </article>
         <article class="card w5">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">lang-biang.kml</span><span class="open">Open</span><svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg></div><img src="/glimpse/shots/map.webp" alt="A hiking map with contour lines, lakes, a trail and waypoints" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">lang-biang.kml</span><span class="open">Open</span><span class="share sf sf-share" aria-hidden="true"></span></div><img src="/glimpse/shots/map.webp" alt="A hiking map with contour lines, lakes, a trail and waypoints" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><div><b>Maps and 3D</b><small>GPX, KML, GeoJSON and 3D scans.</small></div></div>
         </article>
         <article class="card w5">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">offline-cache.diff</span><span class="open">Open with Xcode</span><svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg></div><img src="/glimpse/shots/diff.webp" alt="A diff across three files, additions in green and removals in red" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">offline-cache.diff</span><span class="open">Open with Xcode</span><span class="share sf sf-share" aria-hidden="true"></span></div><img src="/glimpse/shots/diff.webp" alt="A diff across three files, additions in green and removals in red" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><div><b>Code and diffs</b><small>268 languages and configs, in colour.</small></div></div>
         </article>
         <article class="card w7">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">hikes-2026.csv</span><span class="open">Open with Numbers</span><svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg></div><img src="/glimpse/shots/csv.webp" alt="A CSV of hikes shown as a table with typed columns" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">hikes-2026.csv</span><span class="open">Open with Numbers</span><span class="share sf sf-share" aria-hidden="true"></span></div><img src="/glimpse/shots/csv.webp" alt="A CSV of hikes shown as a table with typed columns" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><div><b>Data</b><small>CSV, SQLite and Parquet as clean tables.</small></div></div>
         </article>
         <article class="card w6">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">Atlas.ipa</span><span class="open">Open</span><svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg></div><img src="/glimpse/shots/ipa.webp" alt="An iPhone app package showing its icon, version, devices and signature" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">Atlas.ipa</span><span class="open">Open</span><span class="share sf sf-share" aria-hidden="true"></span></div><img src="/glimpse/shots/ipa.webp" alt="An iPhone app package showing its icon, version, devices and signature" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><div><b>Apps and installers</b><small>Peek inside .ipa, .apk, .pkg and .dmg.</small></div></div>
         </article>
         <article class="card w6">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">InstrumentSerif-Regular.woff2</span><span class="open">Open with Font Book</span><svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg></div><img src="/glimpse/shots/font.webp" alt="A web font set in itself at several sizes" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><i></i><span class="file">InstrumentSerif-Regular.woff2</span><span class="open">Open with Font Book</span><span class="share sf sf-share" aria-hidden="true"></span></div><img src="/glimpse/shots/font.webp" alt="A web font set in itself at several sizes" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><div><b>Fonts</b><small>Every font, set in itself.</small></div></div>
         </article>
       </div>
@@ -179,17 +178,17 @@
           <div class="art art-menu" aria-hidden="true">
             <div class="mbar">
               <span class="mb-app">Finder</span><span>File</span><span>Edit</span><span>View</span><span>Go</span>
-              <span class="mb-right"><span class="mb-ic on"><svg><use href="#mark"/></svg></span><svg class="mb-sys" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 5a10.5 10.5 0 0 1 15 0M4 7.8a7 7 0 0 1 10 0M6.6 10.5a3.3 3.3 0 0 1 4.8 0"/></svg><svg class="mb-sys" viewBox="0 0 26 13" fill="none"><rect x=".75" y=".75" width="21.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.5" y="2.5" width="15" height="8" rx="1.8" fill="currentColor"/><path d="M24 4.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg><span>Tue 9:41</span></span>
+              <span class="mb-right"><span class="mb-ic on"><svg><use href="#mark"/></svg></span><span class="mb-sys sf sf-wifi"></span><span class="mb-sys sf sf-battery"></span><span>Tue 9:41</span></span>
             </div>
             <div class="mmenu">
               <div class="mm-h">Recent Previews</div>
-              <div class="mm-r sel"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>README.md<em>now</em></div>
-              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>lang-biang.kml<em>4 min</em></div>
-              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>trails.sqlite<em>12 min</em></div>
+              <div class="mm-r sel"><img class="mm-f" src="/glimpse/icons/md.png" alt="" width="16" height="16">README.md<em>now</em></div>
+              <div class="mm-r"><img class="mm-f" src="/glimpse/icons/kml.png" alt="" width="16" height="16">lang-biang.kml<em>4 min</em></div>
+              <div class="mm-r"><img class="mm-f" src="/glimpse/icons/sqlite.png" alt="" width="16" height="16">trails.sqlite<em>12 min</em></div>
               <div class="mm-s"></div>
               <div class="mm-h">Edited by Claude Code</div>
-              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>tiles.ts<em>2 min</em></div>
-              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>CHANGELOG.md<em>2 min</em></div>
+              <div class="mm-r"><img class="mm-f" src="/glimpse/icons/ts.png" alt="" width="16" height="16">tiles.ts<em>2 min</em></div>
+              <div class="mm-r"><img class="mm-f" src="/glimpse/icons/md.png" alt="" width="16" height="16">CHANGELOG.md<em>2 min</em></div>
             </div>
           </div>
           <b>Lives in the menu bar</b>
