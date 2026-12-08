@@ -96,12 +96,21 @@ h1 span { color: var(--ink-faint); }
 .cap-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 34px 24px 0; }
 .cap { margin: 0; font: 600 21px/25px var(--sans); letter-spacing: -0.015em; transition: opacity 200ms var(--ease); }
 .cap span { color: var(--tail); font-weight: 400; }
-/* a keycap that presses each time the preview changes */
-.key { flex: none; display: inline-flex; border: 0; padding: 0; cursor: pointer; align-items: center; justify-content: center; width: 150px; height: 38px; border-radius: 10px;
-  background: linear-gradient(#ffffff, #f1f2f5); font: 500 12px/1 var(--sans); letter-spacing: .01em; color: var(--ink-body);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.04), 0 0 0 1px rgba(0,0,0,.10), 0 4px 0 #cfd3da, 0 6px 14px rgba(16,24,40,.12); transform: translateY(-3px);
-  transition: transform 90ms var(--ease), box-shadow 90ms var(--ease); }
-.key.down, .key:active { transform: translateY(1px); background: linear-gradient(#f4f5f7, #eceef1); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(0,0,0,.10), 0 0 0 #cfd3da, 0 1px 3px rgba(16,24,40,.08); }
+/* a keycap like a Mac keyboard's: dark cap, symbol top right, word bottom left (as on "⌘ command").
+   It sinks fast, turns Glimpse blue while down (the moment the preview opens), and settles without a bounce. */
+.key { position: relative; flex: none; display: block; border: 0; padding: 0; cursor: pointer; width: 150px; height: 44px; border-radius: 10px;
+  color: rgba(255,255,255,.92); background: linear-gradient(#2a2c31, #121316);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 4px 0 #000, 0 6px 14px rgba(16,24,40,.22); transform: translateY(-3px);
+  transition: transform 280ms cubic-bezier(.25, 1, .5, 1), box-shadow 280ms cubic-bezier(.25, 1, .5, 1), background 150ms var(--ease); }
+.key::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--logo); opacity: 0; transition: opacity 280ms var(--ease); }
+.key .kw { position: absolute; left: 12px; bottom: 8px; font: 500 12px/1 var(--sans); letter-spacing: .01em; }
+.key .kg { position: absolute; right: 12px; top: 9px; width: 16px; height: 6px; overflow: visible; }
+.key .kg path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.key:hover { background: linear-gradient(#34363c, #17181c); }
+.key.down, .key:active { transform: translateY(1px); color: #fff; transition-duration: 90ms; transition-timing-function: ease-out;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 #000, 0 0 0 4px rgba(51,191,255,.22), 0 4px 12px rgba(11,116,238,.3); }
+.key.down::before, .key:active::before { opacity: 1; transition-duration: 90ms; }
+.key .kw, .key .kg { z-index: 1; }
 
 .qwin { position: absolute; left: 50%; top: 116px; width: min(760px, 70%); transform: translateX(-50%); background: #fff; border-radius: 14px 14px 0 0;
   box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 60px -20px rgba(16,24,40,.25), 0 12px 30px -12px rgba(16,24,40,.12); overflow: hidden; z-index: 1; }
@@ -348,6 +357,9 @@ h2 span { color: var(--tail); font-weight: 400; }
   *, *::before, *::after { transition: none !important; }
   .dots .d.on b { animation: none; width: 100%; }
   .qwin.pop, .t-cur { animation: none; }
+  /* the space key still answers, with colour only */
+  .key, .key.down, .key:active { transform: none; }
+  .key::before { transition: opacity 150ms linear !important; }
 }
 
 /* ---------- smaller screens ---------- */
@@ -383,7 +395,9 @@ h2 span { color: var(--tail); font-weight: 400; }
   .cap-row { flex-direction: column; gap: 12px; padding-top: 24px; }
   .cap { font-size: 17px; line-height: 22px; text-align: center; }
   .cap span { display: block; }
-  .key { width: 120px; height: 32px; }
+  .key { width: 120px; height: 36px; }
+  .key .kw { left: 10px; bottom: 6px; font-size: 11px; }
+  .key .kg { right: 10px; top: 7px; }
   .qwin { top: 132px; width: 92%; }
   section.sec, .closing { margin-top: 80px; }
   h2 { font-size: 26px; line-height: 34px; }

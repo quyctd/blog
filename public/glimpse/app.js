@@ -27,13 +27,16 @@
 
     function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
-    // Each change: the key goes down, then the new preview rises.
-    function show(i) {
+    // Each change: the new preview rises. When Space caused it (the key, the real Space bar or autoplay),
+    // the key goes down on the same frame; picking a file by name doesn't press it.
+    function show(i, bySpace) {
       cur = (i + SLIDES.length) % SLIDES.length;
       var s = SLIDES[cur];
-      if (!first && !reduce && key) {
+      if (!first && bySpace && key) {
         key.classList.add('down');
         setTimeout(function () { key.classList.remove('down'); }, 160);
+      }
+      if (!first && !reduce) {
         // Only start the rise when the last one has finished, so quick picks never snap the window back down.
         var rising = win.getAnimations && win.getAnimations().some(function (a) { return a.animationName === 'pop'; });
         if (!rising) { win.classList.remove('pop'); void win.offsetWidth; win.classList.add('pop'); }
@@ -56,7 +59,7 @@
     stage.querySelector('.dots').addEventListener('animationend', function (e) {
       if (e.animationName !== 'fill' || paused) return;
       clearTimeout(timer);
-      timer = setTimeout(function () { show(cur + 1); }, 300);
+      timer = setTimeout(function () { show(cur + 1, true); }, 300);
     });
 
     function setPaused(p) {
@@ -64,7 +67,7 @@
       stage.classList.toggle('paused', p);
       pp.innerHTML = p ? PLAY : PAUSE;
       pp.setAttribute('aria-label', p ? 'Play' : 'Pause');
-      if (!p && reduce) { show(cur + 1); }
+      if (!p && reduce) { show(cur + 1, true); }
     }
     pp.addEventListener('click', function () { setPaused(!paused); });
     if (reduce) { pp.hidden = true; }
@@ -85,7 +88,7 @@
 
     // The space key on the page works: click it, or press Space while the pointer is over the preview.
     if (key) {
-      key.addEventListener('click', function () { show(cur + 1); });
+      key.addEventListener('click', function () { show(cur + 1, true); });
     }
     var over = false;
     var band = stage.querySelector('.band');
@@ -96,7 +99,7 @@
       var t = e.target;
       if (t && (t.closest('input, textarea, select, [contenteditable]') || (t.closest('button, a, summary') && !t.closest('[data-pick]')))) return;
       e.preventDefault();
-      show(cur + 1);
+      show(cur + 1, true);
     });
 
     // Don't run the carousel while it's off screen.
