@@ -5,8 +5,8 @@
   /* ---------- hero carousel ---------- */
   var SLIDES = [
     { file: 'README.md', open: 'Open with TextEdit', cap: 'Markdown, beautifully set.', tail: 'Contents, callouts, maths.' },
-    { file: 'trails.sqlite', open: 'Open', cap: 'Databases, no app needed.', tail: 'Every table, every row.' },
-    { file: 'tiles.ts', open: 'Open with Xcode', cap: 'Code in real colours.', tail: 'Just like your editor.' },
+    { file: 'trails.sqlite', open: 'Open', cap: 'Databases, no app needed.', tail: 'Every table at a glance.' },
+    { file: 'tiles.ts', open: 'Open with Xcode', cap: 'Code, highlighted.', tail: 'Just like your editor.' },
     { file: 'Atlas-1.4.zip', open: 'Open with Archive Utility', cap: 'Look inside any zip.', tail: 'No unzipping.' },
     { file: 'langbiang-scan.ply', open: 'Open', cap: '3D you can spin.', tail: 'Drag to turn it.' }
   ];
@@ -158,11 +158,11 @@
     if (exact) {
       answer.innerHTML = '<span class="yes">Yes.</span> Glimpse previews <b>' + t + '</b> files, under ' + exact.group + '.';
     } else if (APPLE.indexOf(term) >= 0) {
-      answer.innerHTML = '<b>' + t + '</b> is one macOS already previews well, so Glimpse leaves it to Quick Look.';
+      answer.innerHTML = 'macOS already previews <b>' + t + '</b> well, so Glimpse leaves it to Quick Look.';
     } else if (hits) {
       answer.innerHTML = hits + (hits === 1 ? ' file type starts' : ' file types start') + ' with <b>' + t + '</b>.';
     } else {
-      answer.innerHTML = 'Not yet. Glimpse doesn’t read <b>' + t + '</b> files. <a href="mailto:quy.dc98@gmail.com?subject=' +
+      answer.innerHTML = 'Not yet. Glimpse doesn’t preview <b>' + t + '</b> files. <a href="mailto:quy.dc98@gmail.com?subject=' +
         encodeURIComponent('Glimpse: please add ' + t) + '">Ask for it</a>.';
     }
   }
