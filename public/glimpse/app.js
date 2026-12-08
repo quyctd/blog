@@ -1,51 +1,60 @@
-// Glimpse site: the preview carousel, the file-type finder, ⌘K and sidebar highlighting.
+// Glimpse site: the preview carousel, the file-type ticker and finder, ⌘K and top-bar highlighting.
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- hero carousel ---------- */
   var SLIDES = [
-    { file: 'README.md', open: 'Open with TextEdit', cap: 'Markdown, set like a book.', tail: 'Contents, tables, maths and diagrams.' },
-    { file: 'shop.sqlite', open: 'Open', cap: 'A database, without a database app.', tail: 'Every table and view, thousands of rows.' },
-    { file: 'server.ts', open: 'Open with Xcode', cap: 'Code the way your editor shows it.', tail: 'Line numbers and real colours.' },
-    { file: 'atlas-2026.zip', open: 'Open with Archive Utility', cap: 'Inside the zip, without unzipping.', tail: 'Folders, sizes and dates.' },
-    { file: 'scan.ply', open: 'Open', cap: 'A 3D scan you can turn around.', tail: 'Drag to rotate, scroll to zoom.' }
+    { file: 'README.md', open: 'Open with TextEdit', cap: 'Markdown, set like a book.', tail: 'Contents, callouts, maths and diagrams.' },
+    { file: 'trails.sqlite', open: 'Open', cap: 'A database, without a database app.', tail: 'Every table and view, thousands of rows.' },
+    { file: 'tiles.ts', open: 'Open with Xcode', cap: 'Code the way your editor shows it.', tail: 'Line numbers and real colours.' },
+    { file: 'Atlas-1.4-source.zip', open: 'Open with Archive Utility', cap: 'Inside the zip, without unzipping.', tail: 'Folders, sizes and dates.' },
+    { file: 'langbiang-scan.ply', open: 'Open', cap: 'A 3D scan you can turn around.', tail: 'Drag to rotate, scroll to zoom.' }
   ];
   var stage = document.querySelector('[data-stage]');
   if (stage) {
     var imgs = stage.querySelectorAll('.shot img');
-    var chips = stage.querySelectorAll('.chip');
+    var picks = stage.querySelectorAll('[data-pick]');
     var dots = stage.querySelectorAll('.dots .d');
     var cap = stage.querySelector('[data-cap]');
     var fileEl = stage.querySelector('[data-file]');
     var openEl = stage.querySelector('[data-open]');
+    var win = stage.querySelector('[data-win]');
+    var key = stage.querySelector('[data-key]');
     var pp = stage.querySelector('[data-pp]');
-    var cur = 0, paused = reduce, timer = null;
+    var cur = 0, paused = reduce, timer = null, first = true;
     var PAUSE = pp.innerHTML;
     var PLAY = '<svg viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.2v9.6L12 7z"/></svg>';
 
     function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 
+    // Each change: the key goes down, then the new preview rises.
     function show(i) {
       cur = (i + SLIDES.length) % SLIDES.length;
       var s = SLIDES[cur];
+      if (!first && !reduce && key) {
+        key.classList.add('down');
+        setTimeout(function () { key.classList.remove('down'); }, 160);
+        win.classList.remove('pop'); void win.offsetWidth; win.classList.add('pop');
+      }
+      first = false;
       for (var k = 0; k < imgs.length; k++) {
         imgs[k].classList.toggle('on', k === cur);
-        chips[k].setAttribute('aria-selected', k === cur ? 'true' : 'false');
         dots[k].classList.remove('on');
         var b = dots[k].querySelector('b'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = '';
       }
+      picks.forEach(function (p) { p.setAttribute('aria-selected', +p.getAttribute('data-pick') === cur ? 'true' : 'false'); });
       dots[cur].classList.add('on');
       cap.innerHTML = esc(s.cap) + ' <span>' + esc(s.tail) + '</span>';
       fileEl.textContent = s.file;
       openEl.textContent = s.open;
-      stage.querySelector('[data-win]').setAttribute('aria-label', 'Glimpse previewing ' + s.file + ': ' + imgs[cur].alt);
+      win.setAttribute('aria-label', 'Glimpse previewing ' + s.file + ': ' + imgs[cur].alt);
     }
 
-    // The active dot's bar fills over 4 s; when it ends, move on.
+    // The active dot's bar fills; when it ends, move on.
     stage.querySelector('.dots').addEventListener('animationend', function (e) {
       if (e.animationName !== 'fill' || paused) return;
       clearTimeout(timer);
-      timer = setTimeout(function () { show(cur + 1); }, 400);
+      timer = setTimeout(function () { show(cur + 1); }, 300);
     });
 
     function setPaused(p) {
@@ -58,13 +67,16 @@
     pp.addEventListener('click', function () { setPaused(!paused); });
     if (reduce) { pp.hidden = true; }
 
-    chips.forEach(function (c, i) {
+    picks.forEach(function (c) {
+      var i = +c.getAttribute('data-pick');
       c.addEventListener('click', function () { show(i); });
       c.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
-          var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + chips.length) % chips.length;
-          chips[n].focus(); show(n);
+          var n = (i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + SLIDES.length) % SLIDES.length;
+          var sib = c.parentNode.querySelector('[data-pick="' + n + '"]');
+          if (sib) sib.focus();
+          show(n);
         }
       });
     });
@@ -77,6 +89,24 @@
     }
     show(0);
     if (paused) stage.classList.add('paused');
+  }
+
+  /* ---------- ticker: a shelf of real extensions ---------- */
+  var ticker = document.querySelector('[data-ticker]');
+  var all = window.GLIMPSE_TYPES || [];
+  if (ticker && all.length) {
+    var pool = [];
+    all.forEach(function (g) { g.exts.slice(0, 14).forEach(function (e) { pool.push(e); }); });
+    // A fixed shuffle, so the shelf looks the same on every visit.
+    var seed = 7;
+    for (var i = pool.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; var j = Math.floor(seed / 233280 * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    var half = Math.ceil(pool.length / 2);
+    [pool.slice(0, half), pool.slice(half)].forEach(function (list) {
+      var row = document.createElement('div'); row.className = 'row';
+      var html = list.map(function (e) { return '<span><b>.</b>' + e + '</span>'; }).join('');
+      row.innerHTML = html + html;
+      ticker.appendChild(row);
+    });
   }
 
   /* ---------- file-type finder ---------- */
@@ -118,7 +148,7 @@
       var showAll = open[gi] || term;
       var visible = term ? matched : (showAll ? list : list.slice(0, SHOWN));
       html += '<div class="tile"' + (hidden ? ' hidden' : '') + '>' +
-        '<div class="tile-head">' + glyph(g.id) + '<b>' + name + '</b><em>' + list.length + '</em></div>' +
+        '<div class="tile-head"><span class="tg">' + glyph(g.id) + '</span>' + '<b>' + name + '</b><em>' + list.length + '</em></div>' +
         '<div class="exts">' + visible.map(function (e) {
           return '<span class="ext' + (term ? ' hit' : '') + '">.' + e + '</span>';
         }).join('') +

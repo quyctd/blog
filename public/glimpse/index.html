@@ -14,22 +14,31 @@
 <meta property="og:url" content="https://glimpse.quyctd.dev/">
 <meta property="og:title" content="Glimpse — press Space on anything">
 <meta property="og:description" content="Quick Look previews for the files Finder can't read. 458 file types, free, offline.">
-<meta property="og:image" content="https://glimpse.quyctd.dev/glimpse/og.png?v=1">
+<meta property="og:image" content="https://glimpse.quyctd.dev/glimpse/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@650&display=swap">
-<link rel="stylesheet" href="/glimpse/styles.css?v=1">
+<link rel="stylesheet" href="/glimpse/styles.css?v=2">
 <script src="/glimpse/types.js?v=1" defer></script>
-<script src="/glimpse/app.js?v=1" defer></script>
+<script src="/glimpse/app.js?v=2" defer></script>
 </head>
-<body class="doc">
+<body class="doc home">
+
+<!-- Shared drawings: a document page, and the Glimpse mark. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="page" viewBox="0 0 52 64"><path d="M7 .75h26.6L51.25 18.4V57A6.25 6.25 0 0 1 45 63.25H7A6.25 6.25 0 0 1 .75 57V7A6.25 6.25 0 0 1 7 .75z" fill="#fff" stroke="rgba(0,0,0,.14)" stroke-width="1.5"/><path d="M33.6.75V12a6.4 6.4 0 0 0 6.4 6.4h11.25" fill="#f3f4f6" stroke="rgba(0,0,0,.14)" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="mark" viewBox="0 0 1024 1024"><path d="M 742 512 A 230 230 0 1 1 674.6 349.4" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="512" cy="512" r="78" fill="#fff"/></symbol>
+  </defs>
+</svg>
 
 <header class="top">
-  <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg viewBox="0 0 1024 1024"><path d="M 742 512 A 230 230 0 1 1 674.6 349.4" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="512" cy="512" r="78" fill="#fff"/></svg></span>Glimpse</a>
+  <a class="brand" href="/"><span class="logo" aria-hidden="true"><svg><use href="#mark"/></svg></span>Glimpse</a>
   <nav aria-label="Sections">
     <a class="hide-sm" href="#previews">Previews</a>
     <a class="hide-sm" href="#types">File types</a>
+    <a class="hide-sm hide-tab" href="#quiet">Features</a>
     <a class="hide-sm" href="#faq">FAQ</a>
     <button class="find hide-md" type="button" data-find aria-label="Find a file type"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><kbd>⌘K</kbd></button>
     <a class="btn primary" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out">Get notified</a>
@@ -37,29 +46,60 @@
 </header>
 
 <div class="win">
-
   <main class="panel" id="top">
 
     <!-- Hero -->
     <section class="hero">
       <div class="eyebrow"><span class="dot-on"></span>Quick Look for macOS</div>
       <h1>Press Space on <span>anything.</span></h1>
-      <p class="lead">Finder’s Quick Look stops at photos and PDFs. <b>Glimpse picks up the rest</b>: Markdown, code, notebooks, databases, archives, apps, fonts, 3D models and maps, read in place the moment you press Space.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.8" y="3.3" width="12.4" height="9.4" rx="1.8"/><path d="m2.4 4.4 5.6 4.3 5.6-4.3"/></svg>Get notified</a>
-        <a class="btn inset" href="#types">Check your file type</a>
-      </div>
-      <div class="meta">
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Free</span>
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>458 file types</span>
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Works offline</span>
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>macOS 15 or later</span>
+      <div class="hero-row">
+        <p class="lead">Finder’s Quick Look stops at photos and PDFs. <b>Glimpse picks up the rest</b>: Markdown, code, notebooks, databases, archives, apps, fonts, 3D models and maps, read in place the moment you press Space.</p>
+        <div class="hero-side">
+          <div class="actions">
+            <a class="btn primary" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="1.8" y="3.3" width="12.4" height="9.4" rx="1.8"/><path d="m2.4 4.4 5.6 4.3 5.6-4.3"/></svg>Get notified</a>
+            <a class="btn inset" href="#types">Check your file type</a>
+          </div>
+          <div class="meta">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Free</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>458 file types</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>Works offline</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7"/></svg>macOS 15 or later</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Real previews, captured from the app, rising out of a tinted band. -->
+      <!-- A desktop of files; select one and the preview rises out of the band. -->
       <div class="stage" data-stage>
         <div class="band">
-          <p class="cap" data-cap>Markdown, set like a book. <span>Contents, tables, maths and diagrams.</span></p>
+          <div class="rings" aria-hidden="true"></div>
+          <div class="cap-row">
+            <span class="key" aria-hidden="true" data-key>space</span>
+            <p class="cap" data-cap>Markdown, set like a book. <span>Contents, callouts, maths and diagrams.</span></p>
+          </div>
+
+          <div class="desk" role="tablist" aria-label="Choose a sample file">
+            <button class="dfile" style="--x:6%;--y:150px" role="tab" aria-selected="true" type="button" data-pick="0">
+              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="M11 25h18M11 31h28M11 36h24M11 41h28" stroke="#9a9ea6" stroke-width="2.4" stroke-linecap="round"/><path d="M11 25h18" stroke="#0c0d10" stroke-width="3.2" stroke-linecap="round"/><rect x="9" y="48" width="22" height="10" rx="3" fill="#0c0d10"/><text x="20" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">MD</text></svg>
+              <span>README.md</span>
+            </button>
+            <button class="dfile" style="--x:3%;--y:300px" role="tab" aria-selected="false" type="button" data-pick="1">
+              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><ellipse cx="25" cy="24" rx="11" ry="4" fill="#0c0d10"/><path d="M14 24v13c0 2.2 4.9 4 11 4s11-1.8 11-4V24c0 2.2-4.9 4-11 4s-11-1.8-11-4z" fill="#3f434b"/><path d="M14 30.5c0 2.2 4.9 4 11 4s11-1.8 11-4" stroke="#fff" stroke-width="1.4" fill="none"/><rect x="9" y="48" width="26" height="10" rx="3" fill="#0c0d10"/><text x="22" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">SQL</text></svg>
+              <span>trails.sqlite</span>
+            </button>
+            <button class="dfile" style="--x:7%;--y:450px" role="tab" aria-selected="false" type="button" data-pick="2">
+              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="m19 23-6 7 6 7M31 23l6 7-6 7M27.5 20.5l-4 19" stroke="#0c0d10" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="48" width="18" height="10" rx="3" fill="#0c0d10"/><text x="18" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">TS</text></svg>
+              <span>tiles.ts</span>
+            </button>
+            <button class="dfile right" style="--x:5%;--y:200px" role="tab" aria-selected="false" type="button" data-pick="3">
+              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="M22 4h4M26 8h4M22 12h4M26 16h4M22 20h4M26 24h4" stroke="#3f434b" stroke-width="2.6"/><rect x="21.5" y="28" width="9" height="13" rx="2.6" fill="#0c0d10"/><rect x="24.5" y="33" width="3" height="5" rx="1.2" fill="#fff"/><rect x="9" y="48" width="22" height="10" rx="3" fill="#0c0d10"/><text x="20" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">ZIP</text></svg>
+              <span>Atlas-1.4.zip</span>
+            </button>
+            <button class="dfile right" style="--x:3%;--y:380px" role="tab" aria-selected="false" type="button" data-pick="4">
+              <svg class="dic" viewBox="0 0 52 64" aria-hidden="true"><use href="#page"/><path d="M25 19 36 25v12l-11 6-11-6V25z" fill="#0c0d10"/><path d="M14 25l11 6 11-6M25 31v12" stroke="#fff" stroke-width="1.5" fill="none" stroke-linejoin="round"/><rect x="9" y="48" width="22" height="10" rx="3" fill="#0c0d10"/><text x="20" y="55.6" text-anchor="middle" font-family="Geist Mono, monospace" font-size="6.6" font-weight="500" fill="#fff">PLY</text></svg>
+              <span>langbiang-scan.ply</span>
+            </button>
+          </div>
+
           <div class="qwin" role="img" aria-label="Glimpse previewing a file" data-win>
             <div class="bar">
               <i></i><i></i>
@@ -68,22 +108,23 @@
               <svg class="share" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.8l3 2.7M4.5 7H3.5v7h9V7h-1"/></svg>
             </div>
             <div class="shot">
-              <img class="on" src="/glimpse/shots/readme.webp" alt="A Markdown file rendered with a table of contents, callouts and task lists" width="1600" height="1120">
-              <img src="/glimpse/shots/sqlite.webp" alt="A SQLite database with its tables listed and 600 customer rows" width="1600" height="1120" loading="lazy">
-              <img src="/glimpse/shots/code.webp" alt="A TypeScript file with line numbers and syntax colours" width="1600" height="1120" loading="lazy">
-              <img src="/glimpse/shots/zip.webp" alt="A zip archive listed as a folder tree with sizes" width="1600" height="1120" loading="lazy">
-              <img src="/glimpse/shots/model.webp" alt="A 3D point cloud scan you can rotate" width="1600" height="1120" loading="lazy">
+              <img class="on" src="/glimpse/shots/readme.webp" alt="A Markdown README rendered with a table of contents, a note callout and a feature list" width="1600" height="1120">
+              <img src="/glimpse/shots/sqlite.webp" alt="A SQLite database of 260 hiking trails, with its tables and a view listed" width="1600" height="1120" loading="lazy">
+              <img src="/glimpse/shots/code.webp" alt="A TypeScript tile server with line numbers and syntax colours" width="1600" height="1120" loading="lazy">
+              <img src="/glimpse/shots/zip.webp" alt="A source-code zip opened as a folder tree with sizes and dates" width="1600" height="1120" loading="lazy">
+              <img src="/glimpse/shots/model.webp" alt="A 3D point-cloud scan of a mountain, coloured from forest to rocky summit" width="1600" height="1120" loading="lazy">
             </div>
           </div>
         </div>
         <div class="picker">
           <div class="chips" role="tablist" aria-label="Choose a sample file">
-            <button class="chip" role="tab" aria-selected="true" type="button"><i></i>README.md</button>
-            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>shop.sqlite</button>
-            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>server.ts</button>
-            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>atlas-2026.zip</button>
-            <button class="chip" role="tab" aria-selected="false" type="button"><i></i>scan.ply</button>
+            <button class="chip" role="tab" aria-selected="true" type="button" data-pick="0"><i></i>README.md</button>
+            <button class="chip" role="tab" aria-selected="false" type="button" data-pick="1"><i></i>trails.sqlite</button>
+            <button class="chip" role="tab" aria-selected="false" type="button" data-pick="2"><i></i>tiles.ts</button>
+            <button class="chip" role="tab" aria-selected="false" type="button" data-pick="3"><i></i>Atlas-1.4.zip</button>
+            <button class="chip" role="tab" aria-selected="false" type="button" data-pick="4"><i></i>langbiang-scan.ply</button>
           </div>
+          <p class="hint">Pick a file, or let them play.</p>
           <div class="player">
             <div class="dots" aria-hidden="true"><span class="d on"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span><span class="d"><b></b></span></div>
             <button class="pp" type="button" aria-label="Pause" data-pp><svg viewBox="0 0 14 14" fill="currentColor"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></button>
@@ -92,6 +133,9 @@
       </div>
     </section>
 
+    <!-- A moving shelf of file types -->
+    <div class="ticker" aria-hidden="true" data-ticker></div>
+
     <!-- Previews you get -->
     <section class="sec" id="previews">
       <div class="sec-head">
@@ -99,32 +143,32 @@
           <div class="eyebrow">Previews</div>
           <h2>Every file, readable. <span>Open nothing, install nothing, convert nothing.</span></h2>
         </div>
-        <small>Shown exactly as Glimpse draws them</small>
+        <small>Real previews, drawn by Glimpse</small>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">analysis.ipynb</span><span class="open">Open</span></div><img src="/glimpse/shots/notebook.webp" alt="A Jupyter notebook with code cells, outputs, a table and an error" loading="lazy" width="1600" height="1120"></div></div>
-          <div class="name"><span class="ic"><svg viewBox="0 0 28 28"><rect x="2" y="6" width="24" height="16" rx="4" fill="currentColor"/><path d="M7 18v-8l3 4 3-4v8M17 10v8M14.5 15.5 17 18l2.5-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Documents</b><small>Notebooks, LaTeX, Markdown and EPUB, rendered.</small></div></div>
+      <div class="bento">
+        <article class="card w7 cool">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">elevation.ipynb</span><span class="open">Open</span></div><img src="/glimpse/shots/notebook.webp" alt="A Jupyter notebook with a results table and an elevation chart" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28"><rect x="2" y="6" width="24" height="16" rx="4" fill="currentColor"/><path d="M7 18v-8l3 4 3-4v8M17 10v8M14.5 15.5 17 18l2.5-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>Documents</b><small>Notebooks with their charts, LaTeX, Markdown and EPUB.</small></div></div>
         </article>
-        <article class="card">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">fix-port.diff</span><span class="open">Open</span></div><img src="/glimpse/shots/diff.webp" alt="A diff with three changed files, additions in green and removals in red" loading="lazy" width="1600" height="1120"></div></div>
-          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-6 6 6 6M19 8l6 6-6 6M16 5l-4 18"/></svg></span><div><b>Code and diffs</b><small>268 languages and configs, in real colours.</small></div></div>
-        </article>
-        <article class="card">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">Demo.ipa</span><span class="open">Open</span></div><img src="/glimpse/shots/ipa.webp" alt="An iPhone app package showing its version, devices and signature" loading="lazy" width="1600" height="1120"></div></div>
-          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="currentColor"><path d="M14 2.5 24.5 8.3v11.4L14 25.5 3.5 19.7V8.3z"/><path d="M3.5 8.3 14 14l10.5-5.7M14 14v11.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg></span><div><b>Apps and installers</b><small>What’s inside an .ipa, .apk, .pkg or .dmg.</small></div></div>
-        </article>
-        <article class="card">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">KaTeX_Main-Regular.woff2</span><span class="open">Open</span></div><img src="/glimpse/shots/font.webp" alt="A web font set in itself at several sizes" loading="lazy" width="1600" height="1120"></div></div>
-          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 23 12.5 5h3L23 23M8.5 16h11"/></svg></span><div><b>Fonts</b><small>Web fonts too, set in themselves.</small></div></div>
-        </article>
-        <article class="card">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">vietnam.geojson</span><span class="open">Open</span></div><img src="/glimpse/shots/map.webp" alt="A GeoJSON file drawn as shapes, a route and points with a layer list" loading="lazy" width="1600" height="1120"></div></div>
+        <article class="card w5 warm">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">lang-biang.kml</span><span class="open">Open</span></div><img src="/glimpse/shots/map.webp" alt="A hiking map with contour lines, lakes, a trail and waypoints" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 7 10 4.5l8 3 6.5-2.5v15.5L18 23l-8-3-6.5 2.5z"/><path d="M10 4.5V20M18 7.5V23"/></svg></span><div><b>Maps and 3D</b><small>GeoJSON, GPX, KML, point clouds and models.</small></div></div>
         </article>
-        <article class="card">
-          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">sales.csv</span><span class="open">Open</span></div><img src="/glimpse/shots/csv.webp" alt="A CSV file as a table with typed columns" loading="lazy" width="1600" height="1120"></div></div>
+        <article class="card w5 lilac">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">offline-cache.diff</span><span class="open">Open</span></div><img src="/glimpse/shots/diff.webp" alt="A diff across three files, additions in green and removals in red" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-6 6 6 6M19 8l6 6-6 6M16 5l-4 18"/></svg></span><div><b>Code and diffs</b><small>268 languages and configs, in real colours.</small></div></div>
+        </article>
+        <article class="card w7 cool">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">hikes-2026.csv</span><span class="open">Open</span></div><img src="/glimpse/shots/csv.webp" alt="A CSV of hikes shown as a table with typed columns" loading="lazy" width="1600" height="1120"></div></div>
           <div class="name"><span class="ic"><svg viewBox="0 0 28 28"><ellipse cx="14" cy="7" rx="10" ry="3.6" fill="currentColor"/><path d="M4 7v14c0 2 4.5 3.6 10 3.6S24 23 24 21V7c0 2-4.5 3.6-10 3.6S4 9 4 7z" fill="currentColor"/><path d="M4 14c0 2 4.5 3.6 10 3.6S24 16 24 14" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span><div><b>Data</b><small>CSV, SQLite, Parquet and spreadsheets as tables.</small></div></div>
+        </article>
+        <article class="card w6 warm">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">Atlas.ipa</span><span class="open">Open</span></div><img src="/glimpse/shots/ipa.webp" alt="An iPhone app package showing its icon, version, devices and signature" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="20" height="20" rx="5"/><path d="M10 18.5 14 9.5l4 9M11.5 15.5h5" stroke-linecap="round"/></svg></span><div><b>Apps and installers</b><small>What’s inside an .ipa, .apk, .pkg or .dmg.</small></div></div>
+        </article>
+        <article class="card w6 lilac">
+          <div class="mini-band"><div class="mini"><div class="bar"><i></i><i></i><span class="file">InstrumentSerif-Regular.woff2</span><span class="open">Open</span></div><img src="/glimpse/shots/font.webp" alt="A web font set in itself at several sizes" loading="lazy" width="1600" height="1120"></div></div>
+          <div class="name"><span class="ic"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 23 12.5 5h3L23 23M8.5 16h11"/></svg></span><div><b>Fonts</b><small>Web fonts too, set in themselves.</small></div></div>
         </article>
       </div>
     </section>
@@ -148,45 +192,108 @@
       <div class="eyebrow">Quiet by design</div>
       <h2>It shows up when you press Space. <span>The rest of the time, you won’t notice it.</span></h2>
       <div class="feats">
-        <div class="feat">
-          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M6.8 9V6.5a3.2 3.2 0 0 1 6.4 0V9"/></svg></span>
-          <b>Your files stay on your Mac</b>
-          <p>Every preview is drawn on your Mac. No account, no tracking, and it works with Wi-Fi off.</p>
-        </div>
-        <div class="feat">
-          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2.5" y="3" width="15" height="3.2" rx="1"/><path d="M6 10h8M6 13.5h5"/></svg></span>
+
+        <article class="fcard span2">
+          <div class="art art-menu" aria-hidden="true">
+            <div class="mbar">
+              <span class="mb-app">Finder</span><span>File</span><span>Edit</span><span>View</span><span>Go</span>
+              <span class="mb-right"><span class="mb-ic on"><svg><use href="#mark"/></svg></span><svg class="mb-sys" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 5a10.5 10.5 0 0 1 15 0M4 7.8a7 7 0 0 1 10 0M6.6 10.5a3.3 3.3 0 0 1 4.8 0"/></svg><svg class="mb-sys" viewBox="0 0 26 13" fill="none"><rect x=".75" y=".75" width="21.5" height="11.5" rx="3.2" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.5" y="2.5" width="15" height="8" rx="1.8" fill="currentColor"/><path d="M24 4.5v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg><span>Tue 9:41</span></span>
+            </div>
+            <div class="mmenu">
+              <div class="mm-h">Recent Previews</div>
+              <div class="mm-r sel"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>README.md<em>now</em></div>
+              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>lang-biang.kml<em>4 min</em></div>
+              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>trails.sqlite<em>12 min</em></div>
+              <div class="mm-s"></div>
+              <div class="mm-h">Edited by Claude Code</div>
+              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>tiles.ts<em>2 min</em></div>
+              <div class="mm-r"><svg class="mm-f" viewBox="0 0 52 64"><use href="#page"/></svg>CHANGELOG.md<em>2 min</em></div>
+            </div>
+          </div>
           <b>Lives in the menu bar</b>
-          <p>Starts quietly at login and keeps your recent previews one click away, including files your coding agent just edited.</p>
-        </div>
-        <div class="feat">
-          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg></span>
+          <p>Starts quietly at login and keeps your recent previews one click away, along with the files Claude Code or Codex just edited, so you can check an agent’s work.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="art art-cal" aria-hidden="true">
+            <div class="ev">
+              <div class="ev-date"><small>DEC</small><b>12</b></div>
+              <div class="ev-body">
+                <b>Trail day: Lang Biang</b>
+                <span>Sat 05:30 – 13:00</span>
+                <span>Lang Biang trailhead</span>
+                <div class="ev-who"><i>L</i><i>M</i><i>A</i><em>+3</em></div>
+              </div>
+            </div>
+            <div class="ev-file">trail-day.ics</div>
+          </div>
           <b>Calendar invites and contacts</b>
-          <p>Press Space on an .ics or .vcf in Finder and read the event or card, instead of a wall of text.</p>
-        </div>
-        <div class="feat">
-          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m6 8 2.5 2L6 12M10.5 12.5H14"/></svg></span>
+          <p>Press Space on an .ics or .vcf in Finder and read the event or card, not a wall of text.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="art art-term" aria-hidden="true">
+            <div class="term">
+              <div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+              <code><span class="t-dim">~/Desktop/Atlas</span>
+<span class="t-p">$</span> glimpse README.md
+<span class="t-p">$</span> <span class="t-cur"></span></code>
+            </div>
+          </div>
           <b>From Terminal, too</b>
           <p>Run <code>glimpse README.md</code> and the same preview opens in a window.</p>
-        </div>
-        <div class="feat">
-          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h12M4 14h12"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="13" cy="14" r="2" fill="#fff"/></svg></span>
+        </article>
+
+        <article class="fcard">
+          <div class="art art-tune" aria-hidden="true">
+            <div class="set">
+              <div class="set-r"><span>Markdown</span><i class="sw on"></i></div>
+              <div class="set-r"><span>Code and text</span><i class="sw on"></i></div>
+              <div class="set-r"><span>Archives</span><i class="sw on"></i></div>
+              <div class="set-r"><span>Calendar invites</span><i class="sw"></i></div>
+              <div class="set-th"><span>Code theme</span><b class="t1"></b><b class="t2 sel"></b><b class="t3"></b><b class="t4"></b></div>
+            </div>
+          </div>
           <b>Yours to tune</b>
-          <p>Pick code themes and fonts, set how Markdown reads, and switch off any group of file types you’d rather leave to macOS.</p>
-        </div>
-        <div class="feat">
-          <span class="glyph"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/></svg></span>
+          <p>Pick code themes and fonts, set how Markdown reads, and hand any group of file types back to macOS.</p>
+        </article>
+
+        <article class="fcard">
+          <div class="art art-log" aria-hidden="true">
+            <div class="log">
+              <div class="log-h"><span>server.log</span><em>48 MB</em></div>
+              <div class="log-l"><i>1,204,331</i><span>09:41:02 INFO tile 14/13127/7604 cached</span></div>
+              <div class="log-l"><i>1,204,332</i><span>09:41:02 INFO tile 14/13128/7604 cached</span></div>
+              <div class="log-l w"><i>1,204,333</i><span>09:41:03 WARN slow render 412 ms</span></div>
+              <div class="log-l"><i>1,204,334</i><span>09:41:03 INFO region lam-dong ready</span></div>
+              <div class="log-l"><i>1,204,335</i><span>09:41:04 INFO 2 clients connected</span></div>
+              <div class="log-l"><i>1,204,336</i><span>09:41:04 INFO tile 15/26254/15209 sent</span></div>
+            </div>
+          </div>
           <b>Fast with big files</b>
           <p>Logs and text files tens of megabytes long open in a blink, without the spinning wheel.</p>
-        </div>
+        </article>
+
+        <article class="fcard span3 trust">
+          <div class="trust-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="lock"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="9" width="12" height="8.5" rx="2"/><path d="M6.8 9V6.5a3.2 3.2 0 0 1 6.4 0V9"/></svg></span></div>
+          <div class="trust-text">
+            <b>Your files stay on your Mac</b>
+            <p>Every preview is drawn on your Mac. Nothing is uploaded, ever.</p>
+          </div>
+          <ul class="pills"><li>No account</li><li>No tracking</li><li>Works with Wi-Fi off</li></ul>
+        </article>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="sec" id="faq">
-      <div class="eyebrow">FAQ</div>
-      <h2>Questions, answered. <span>Anything else, just ask.</span></h2>
+    <section class="sec faq-sec" id="faq">
+      <div class="faq-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions, answered. <span>Anything else, just ask.</span></h2>
+        <a class="btn inset" href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20a%20question">Ask a question</a>
+      </div>
       <div class="faq">
-        <details><summary>When can I get Glimpse?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
+        <details open><summary>When can I get Glimpse?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
           <p>Soon. Glimpse is being polished for its first public release. Tap <a href="mailto:quy.dc98@gmail.com?subject=Glimpse%3A%20tell%20me%20when%20it%27s%20out">Get notified</a> and you’ll hear the day it’s out.</p></details>
         <details><summary>Is it free?<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></summary>
           <p>Yes. No trial, no subscription, no ads.</p></details>
@@ -203,7 +310,8 @@
 
     <!-- Closing -->
     <section class="closing">
-      <span class="logo" role="img" aria-label="Glimpse icon"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M 742 512 A 230 230 0 1 1 674.6 349.4" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round"/><circle cx="512" cy="512" r="78" fill="#fff"/></svg></span>
+      <div class="halo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="logo big" role="img" aria-label="Glimpse icon"><svg aria-hidden="true"><use href="#mark"/></svg></span>
       <h2>Look first, <span>then open.</span></h2>
       <p>Glimpse is free and coming soon to macOS. Leave your email and you’ll hear the day it’s out.</p>
       <div class="actions">
