@@ -25,7 +25,12 @@ const linkClasses =
   'inline-flex items-center gap-1 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
 
 const AppCard: FC<{ project: Project }> = ({ project }) => {
-  const status = statusStyles[project.status]
+  const base = statusStyles[project.status]
+  // A live app without an App Store link ships as a direct Mac download.
+  const status =
+    project.status === 'live' && !project.appStore && project.download
+      ? { ...base, label: 'Free for Mac' }
+      : base
   const isPlaceholder = project.status === 'building'
 
   return (
@@ -64,7 +69,7 @@ const AppCard: FC<{ project: Project }> = ({ project }) => {
         <p className="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
           {project.tagline}
         </p>
-        {(project.site || project.appStore) && (
+        {(project.site || project.appStore || project.download) && (
           <div className="mt-2.5 flex gap-4 text-sm">
             {project.site && (
               <Link external href={project.site} className={linkClasses}>
@@ -74,6 +79,11 @@ const AppCard: FC<{ project: Project }> = ({ project }) => {
             {project.appStore && (
               <Link external href={project.appStore} className={linkClasses}>
                 App Store <ArrowUpRight size={14} />
+              </Link>
+            )}
+            {project.download && (
+              <Link external href={project.download} className={linkClasses}>
+                Download <ArrowUpRight size={14} />
               </Link>
             )}
           </div>

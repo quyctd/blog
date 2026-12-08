@@ -7,15 +7,18 @@ export interface Project {
   icon?: string
   site?: string
   appStore?: string
+  /** Direct download for apps shipped outside the App Store. */
+  download?: string
 }
 
 export const projects: Project[] = [
   {
     name: 'Glimpse',
     tagline: 'Press Space on anything — Quick Look for 450+ file types on Mac.',
-    status: 'soon',
+    status: 'live',
     icon: '/projects/glimpse.webp',
     site: 'https://glimpse.quyctd.dev',
+    download: 'https://glimpse.quyctd.dev/download',
   },
   {
     name: 'Đồng',

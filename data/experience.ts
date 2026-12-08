@@ -19,7 +19,7 @@ export const roles: Role[] = [
     url: 'https://mapedu.com',
     period: 'Jan 2025 — Present',
     summary:
-      'Working fullstack and leading frontend on an AI curriculum-mapping platform for educators — the v2 launch drove over $500K in net-new revenue.',
+      'Working fullstack and leading frontend on AI curriculum mapping for medical, nursing, pharmacy and other health-professions schools.',
   },
   {
     title: 'Frontend Lead',
@@ -30,7 +30,7 @@ export const roles: Role[] = [
       'Led frontend for Web3 platforms — launchpads, DEX aggregators, DeFi tooling.',
   },
   {
-    title: 'Senior Frontend Engineer',
+    title: 'Senior Software Engineer',
     company: 'LINE Corporation',
     url: 'https://www.lycorp.co.jp/en/',
     period: 'Aug 2021 — Apr 2024',
