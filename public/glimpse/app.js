@@ -1,4 +1,4 @@
-// Glimpse site: the preview carousel, the file-type ticker and finder, ⌘K and top-bar highlighting.
+// Glimpse site: the preview carousel, the file-type finder, ⌘K and top-bar highlighting.
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -89,24 +89,6 @@
     }
     show(0);
     if (paused) stage.classList.add('paused');
-  }
-
-  /* ---------- ticker: a shelf of real extensions ---------- */
-  var ticker = document.querySelector('[data-ticker]');
-  var all = window.GLIMPSE_TYPES || [];
-  if (ticker && all.length) {
-    var pool = [];
-    all.forEach(function (g) { g.exts.slice(0, 14).forEach(function (e) { pool.push(e); }); });
-    // A fixed shuffle, so the shelf looks the same on every visit.
-    var seed = 7;
-    for (var i = pool.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; var j = Math.floor(seed / 233280 * (i + 1)); var t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
-    var half = Math.ceil(pool.length / 2);
-    [pool.slice(0, half), pool.slice(half)].forEach(function (list) {
-      var row = document.createElement('div'); row.className = 'row';
-      var html = list.map(function (e) { return '<span><b>.</b>' + e + '</span>'; }).join('');
-      row.innerHTML = html + html;
-      ticker.appendChild(row);
-    });
   }
 
   /* ---------- file-type finder ---------- */
