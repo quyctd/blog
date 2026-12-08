@@ -24,7 +24,7 @@
       for (var k = 0; k <= 60; k++) { pts.push(x(T * k / 60).toFixed(4)); }
       return { easing: 'linear(' + pts.join(',') + ')', duration: Math.round(T * 1000) };
     }
-    var KEY_UP = spring(0.55, 0.32), WIDTH = spring(0.9, 0.42), IN = spring(0.78, 0.46);
+    var KEY_UP = spring(0.55, 0.26), WIDTH = spring(0.9, 0.3), IN = spring(0.8, 0.3);
 
     function layer(text) {
       var el = document.createElement('span'); el.className = 'hl-clip';
@@ -57,7 +57,7 @@
           el.animate([{ transform: down }, { transform: 'none' }], { duration: KEY_UP.duration, easing: KEY_UP.easing, fill: 'forwards' });
         }, function () {});
       });
-      bar.animate([{ borderColor: BAR }, { borderColor: '#33bfff', offset: .15 }, { borderColor: '#33bfff', offset: .5 }, { borderColor: BAR }], { duration: 1400, easing: 'ease' });
+      bar.animate([{ borderColor: BAR }, { borderColor: '#33bfff', offset: .15 }, { borderColor: '#33bfff', offset: .5 }, { borderColor: BAR }], { duration: 800, easing: 'ease' });
     }
 
     window.glimpseHeadline = function (i, bySpace) {
@@ -71,17 +71,17 @@
       old.el.classList.add('gone');
       var outs = old.chars.map(function (ch, k) {
         return ch.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: 'translateY(-.6em)', opacity: 0, filter: 'blur(3px)' }],
-          { duration: 200, delay: k * 12, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+          { duration: 130, delay: k * 6, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
       });
       Promise.all(outs.map(function (a) { return a.finished; })).then(function () { old.el.remove(); }, function () { old.el.remove(); });
       current = layer(WORDS[i]);
       box.getAnimations().forEach(function (a) { a.cancel(); });
       var to = box.getBoundingClientRect().width;
       box.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: WIDTH.duration, easing: WIDTH.easing });
-      var lead = 80 + old.chars.length * 6;
+      var lead = 40 + old.chars.length * 3;
       current.chars.forEach(function (ch, k) {
         ch.animate([{ transform: 'translateY(.7em)', opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }],
-          { duration: IN.duration, delay: lead + k * 22, easing: IN.easing, fill: 'backwards' });
+          { duration: IN.duration, delay: lead + k * 12, easing: IN.easing, fill: 'backwards' });
       });
     };
   })();
@@ -171,7 +171,8 @@
       });
     });
 
-    // The space key on the page works: click it, or press Space while the pointer is over the preview.
+    // The space key on the page works: click it, or press Space while the pointer is over the preview
+    // or while the demo fills the screen (as it does on arrival). Once it's scrolled away, Space scrolls the page again.
     if (key) {
       key.addEventListener('click', function () { show(cur + 1, true); });
     }
@@ -179,8 +180,12 @@
     var band = stage.querySelector('.band');
     band.addEventListener('pointerenter', function () { over = true; });
     band.addEventListener('pointerleave', function () { over = false; });
+    function inView() {
+      var r = stage.getBoundingClientRect(), h = window.innerHeight;
+      return r.top < h - 120 && r.bottom > h * 0.5;
+    }
     document.addEventListener('keydown', function (e) {
-      if (e.key !== ' ' || !over || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== ' ' || !(over || inView()) || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
       var t = e.target;
       if (t && (t.closest('input, textarea, select, [contenteditable]') || (t.closest('button, a, summary') && !t.closest('[data-pick]')))) return;
       e.preventDefault();
