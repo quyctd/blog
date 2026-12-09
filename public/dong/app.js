@@ -1,4 +1,4 @@
-// Đồng site: language toggle, the rotating headline word, the How it works tabs (three ways in, one phone) and pop-in reveals.
+// Đồng site: language toggle, the rotating headline word and pop-in reveals.
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -141,29 +141,4 @@
     marks.forEach(function (m) { mo.observe(m); });
   } else { marks.forEach(function (m) { m.classList.add('in'); }); }
 
-  /* How it works: three tabs pick the way in and the phone's screen (arrow keys move between tabs) */
-  var ways = document.querySelector('[data-ways]');
-  if (!ways) return;
-  var tabs = Array.prototype.slice.call(ways.querySelectorAll('[role="tab"]'));
-  var panel = ways.querySelector('[role="tabpanel"]');
-  function pick(tab, focus) {
-    var k = tab.getAttribute('data-way');
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-    });
-    panel.setAttribute('aria-labelledby', tab.id);
-    ways.querySelectorAll('.way, .scr > .s').forEach(function (el) { el.classList.toggle('on', el.getAttribute('data-way') === k); });
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { pick(t); });
-    t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      pick(tabs[(i + d + tabs.length) % tabs.length], true);
-    });
-  });
 })();
