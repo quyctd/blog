@@ -132,6 +132,15 @@
     pops.forEach(function (p) { po.observe(p); });
   } else { pops.forEach(function (p) { p.classList.add('in'); }); }
 
+  /* the one underline draws once its heading is in view */
+  var marks = document.querySelectorAll('[data-mark]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var mo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); mo.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    marks.forEach(function (m) { mo.observe(m); });
+  } else { marks.forEach(function (m) { m.classList.add('in'); }); }
+
   /* story: the step crossing the middle of the screen picks the phone's screen */
   var story = document.querySelector('[data-story]');
   if (!story) return;
