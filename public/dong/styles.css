@@ -171,7 +171,7 @@ button { font: inherit; color: inherit; }
 .tile .phone.r { right: 72px; }
 .tile .phone.l { left: 72px; }
 /* one-column tiles: words on top, the picture under them */
-.tile.wid { display: flex; flex-direction: column; }
+.tile.wid, .tile.priv { display: flex; flex-direction: column; }
 .tile .art { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 28px; }
 .tile .art .piece { width: 100%; }
 .wid .art img.w { width: 100%; height: auto; border-radius: 26px; box-shadow: var(--sh-float); }
@@ -182,16 +182,11 @@ button { font: inherit; color: inherit; }
 .ws .cc svg { width: 24px; height: 24px; }
 .tile.ph1 { padding-bottom: 260px; }
 .tile.ph1 .phone { left: 50%; top: auto; bottom: -290px; width: 250px; margin-left: -125px; }
-@media (min-width: 901px) {
-  .tile.wide .tx { max-width: 40%; }
-  .tile.wide .phone.r { right: 16%; }
-}
 .dark-screen .scr { background: #000; }
-.tile.solo { min-height: 0; text-align: center; padding: 80px 48px; }
-.tile.solo > div { max-width: 720px; margin: 0 auto; }
-.tile.solo h3 { font-size: 44px; line-height: 1.12; }
-.tile.solo .tag { margin-bottom: 10px; }
-.tile.solo .pills { justify-content: center; }
+.priv .art { justify-content: center; gap: 28px; }
+.priv .lk { display: grid; place-items: center; width: 112px; height: 112px; border-radius: 30px; background: #fff; color: var(--ink); box-shadow: var(--sh-float); }
+.priv .lk svg { width: 52px; height: 52px; }
+.priv .pills { justify-content: center; margin-top: 0; }
 .toast { display: flex; align-items: center; gap: 12px; width: min(340px, 100%); padding: 13px 16px 13px 13px; border-radius: 24px; background: #fff; box-shadow: var(--sh-float); font: 400 14px/1.35 -apple-system, var(--sans); color: #1c1c1e; }
 .toast .ok { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #e9f8ed; color: #248a3d; }
 .toast .ok svg { width: 16px; height: 16px; }
@@ -248,7 +243,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1100px) {
   .hero h1 { font-size: 64px; }
   .tile.w2 { padding: 44px; }
-  .tile.w2 h3, .tile.solo h3 { font-size: 36px; }
+  .tile.w2 h3 { font-size: 36px; }
   .tile .phone { width: 230px; }
   .tile .phone.r { right: 40px; } .tile .phone.l { left: 40px; }
 }
@@ -277,7 +272,7 @@ button { font: inherit; color: inherit; }
   .tile, .tile.w2 { grid-column: auto; padding: 36px 28px; border-radius: 30px; }
   .tile.w2 { min-height: 520px; }
   .tile.w2 .tx { max-width: none; }
-  .tile.w2 h3, .tile.solo h3 { font-size: 30px; }
+  .tile.w2 h3 { font-size: 30px; }
   .tile.w2.flip .tx { margin-left: 0; }
   .tile.w2.flip { display: flex; flex-direction: column; }
   .tile .phone, .tile .phone.r, .tile .phone.l { top: auto; bottom: -230px; left: 50%; right: auto; width: 240px; margin-left: -120px; }
@@ -285,7 +280,6 @@ button { font: inherit; color: inherit; }
   .tile { min-height: 0; }
   .tile.ph1 { padding-bottom: 260px; }
   .tile.ph1 .phone { bottom: -290px; }
-  .tile.solo { padding: 56px 24px; }
   .closing { margin-top: 96px; border-radius: 30px; padding: 80px 24px; }
   .legal h1 { font-size: 44px; }
 }
