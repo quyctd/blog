@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hỗ trợ — Đồng | Support — Đồng</title>
 <meta name="description" content="Hỗ trợ cho Đồng. Help with Đồng: sign-in, households, deleting data.">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://dong.quyctd.dev/support">
 <link rel="icon" href="/dong/favicon.png?v=10" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/dong/apple-touch-icon.png?v=10">
@@ -17,26 +16,31 @@
 <meta property="og:image" content="https://dong.quyctd.dev/dong/og.png?v=11">
 <meta name="twitter:card" content="summary_large_image">
 <script>/* Pick the language before first paint. */(function(){var s=null;try{s=localStorage.getItem('dong-lang')}catch(e){}var l=s||((navigator.language||'vi').toLowerCase().indexOf('vi')===0?'vi':'en');document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
-<link rel="stylesheet" href="/dong/styles.css?v=20">
-<script src="/dong/app.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/dong/styles.css?v=52">
+<script src="/dong/app.js?v=52" defer></script>
 </head>
 <body>
-<header class="nav"><div class="shell">
-  <a class="brand" href="/"><img src="/dong/logo.png?v=10" alt="" width="28" height="28">Đồng</a>
-  <nav class="links" aria-label="Đồng">
+<header class="top">
+  <a class="brand" href="/"><img src="/dong/logo.png?v=10" alt="" width="32" height="32">Đồng</a>
+  <nav aria-label="Đồng">
     <a href="/support" aria-current="page"><span lang="vi">Hỗ trợ</span><span lang="en">Support</span></a>
     <a href="/privacy"><span lang="vi">Bảo mật</span><span lang="en">Privacy</span></a>
     <a class="hide-sm" href="/terms"><span lang="vi">Điều khoản</span><span lang="en">Terms</span></a>
     <button class="lang" type="button">EN</button>
   </nav>
-</div></header>
-<main class="shell legal">
+</header>
+<div class="win">
+<main class="panel">
+<div class="legal">
 <div lang="vi">
 <h1>Hỗ trợ</h1>
 <p class="meta">Phản hồi bằng tiếng Việt hoặc English, thường trong vài ngày.</p>
 <div class="box"><p>Gửi email đến <a href="mailto:quy.dc98@gmail.com?subject=%C4%90%E1%BB%93ng">quy.dc98@gmail.com</a>. Nếu được, hãy kèm phiên bản Đồng, mẫu iPhone, phiên bản iOS, ảnh chụp màn hình và các bước để lặp lại vấn đề. Đừng gửi mật khẩu hay số tài khoản ngân hàng.</p></div>
 <h2>Đăng nhập và gia đình</h2>
-<p>Đồng dùng Đăng nhập với Apple. Một người bắt đầu gia đình và gửi mã mời (trên tab Chi tiêu, mục “Mời người ấy”); người kia chọn <b>Tham gia bằng mã</b> và nhập mã hoặc quét mã QR. Dữ liệu ghi trên điện thoại trước và tự đồng bộ khi có mạng.</p>
+<p>Đồng dùng Đăng nhập với Apple. Một người bắt đầu gia đình và gửi mã mời (trên tab Chi tiêu, mục “Mời người ấy”); những người khác chọn <b>Tham gia bằng mã</b> và nhập mã hoặc quét mã QR. Dữ liệu ghi trên điện thoại trước và tự đồng bộ khi có mạng.</p>
 <h2>Tiền sinh hoạt và Còn lại</h2>
 <p>Tiền sinh hoạt là phần tiền chung trong một tài khoản bạn chọn. Còn lại là số Tiền sinh hoạt hiện có. Nếu số trong Đồng lệch với ngân hàng, chọn <b>Cập nhật số dư</b> ở tài khoản đó và nhập số ngân hàng đang hiện; Đồng sẽ ghi khoản chênh lệch.</p>
 <h2>Chụp khoản chi</h2>
@@ -54,7 +58,7 @@
 <p class="meta">Replies in Vietnamese or English, usually within a few days.</p>
 <div class="box"><p>Email <a href="mailto:quy.dc98@gmail.com?subject=%C4%90%E1%BB%93ng">quy.dc98@gmail.com</a>. If you can, include your Đồng version, iPhone model, iOS version, a screenshot and the steps that cause the problem. Never send passwords or bank account numbers.</p></div>
 <h2>Signing in and households</h2>
-<p>Đồng uses Sign in with Apple. One person starts a household and shares an invite code (on the Spend tab, “Invite your partner”); the other picks <b>Join with a code</b> and types the code or scans the QR code. Entries are written on the phone first and sync on their own when there is a connection.</p>
+<p>Đồng uses Sign in with Apple. One person starts a household and shares an invite code (on the Spend tab, “Invite your partner”); everyone else picks <b>Join with a code</b> and types the code or scans the QR code. Entries are written on the phone first and sync on their own when there is a connection.</p>
 <h2>Living money and Available</h2>
 <p>Living money is the shared part of one account you choose. Available is how much Living money there is right now. If Đồng disagrees with your bank, tap <b>Update balance</b> on that account and enter what the bank shows; Đồng records the difference as a check-in.</p>
 <h2>Capturing a spend</h2>
@@ -67,10 +71,12 @@
 <h2>Privacy</h2>
 <p>Read how Đồng handles your data in the <a href="/privacy">privacy policy</a>.</p>
 </div>
+</div>
+<footer class="pfoot">
+  <span>© 2026 Đồng</span>
+  <nav><a href="/"><span lang="vi">Trang chủ</span><span lang="en">Home</span></a><a href="/support"><span lang="vi">Hỗ trợ</span><span lang="en">Support</span></a><a href="/privacy"><span lang="vi">Bảo mật</span><span lang="en">Privacy</span></a><a href="/terms"><span lang="vi">Điều khoản</span><span lang="en">Terms</span></a></nav>
+</footer>
 </main>
-<footer class="foot"><div class="shell">
-  <span>© 2026 Dinh Quy · Đồng</span>
-  <nav><a href="/support"><span lang="vi">Hỗ trợ</span><span lang="en">Support</span></a><a href="/privacy"><span lang="vi">Bảo mật</span><span lang="en">Privacy</span></a><a href="/terms"><span lang="vi">Điều khoản</span><span lang="en">Terms</span></a></nav>
-</div></footer>
+</div>
 </body>
 </html>
