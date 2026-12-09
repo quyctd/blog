@@ -162,7 +162,6 @@ button { font: inherit; color: inherit; }
 .tile .tx { position: relative; z-index: 7; }
 .tile h3 { font-size: 26px; line-height: 1.18; letter-spacing: -.02em; font-weight: 800; }
 .tile p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
-.tile .tag { display: block; margin-bottom: 8px; font-size: 15px; }
 .tile.w2 { padding: 52px; }
 .tile.w2 .tx { max-width: 46%; }
 .tile.w2 h3 { font-size: 44px; line-height: 1.12; }
@@ -171,11 +170,23 @@ button { font: inherit; color: inherit; }
 .tile .phone { position: absolute; top: 52px; width: 270px; }
 .tile .phone.r { right: 72px; }
 .tile .phone.l { left: 72px; }
-.art-tile { display: flex; flex-direction: column; }
-.art-tile .art { position: relative; flex: 1; display: grid; place-items: center; margin-bottom: 24px; min-height: 200px; }
-.art-tile .art .piece { width: 100%; }
-.mini-tile { padding-bottom: 0; display: flex; flex-direction: column; }
-.mini-tile .mini { margin: 28px auto 0; flex: none; }
+/* one-column tiles: words on top, the picture under them */
+.tile.wid { display: flex; flex-direction: column; }
+.tile .art { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 28px; }
+.tile .art .piece { width: 100%; }
+.wid .art img.w { width: 100%; height: auto; border-radius: 26px; box-shadow: var(--sh-float); }
+.ws { display: flex; align-items: center; gap: 10px; }
+.ws img { height: 58px; width: auto; border-radius: 14px; background: #fff; box-shadow: var(--sh-float); }
+.ws img.c { width: 58px; border-radius: 50%; }
+.ws .cc { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: var(--sh-float); }
+.ws .cc svg { width: 24px; height: 24px; }
+.tile.ph1 { padding-bottom: 260px; }
+.tile.ph1 .phone { left: 50%; top: auto; bottom: -290px; width: 250px; margin-left: -125px; }
+@media (min-width: 901px) {
+  .tile.wide .tx { max-width: 40%; }
+  .tile.wide .phone.r { right: 16%; }
+}
+.dark-screen .scr { background: #000; }
 .tile.solo { min-height: 0; text-align: center; padding: 80px 48px; }
 .tile.solo > div { max-width: 720px; margin: 0 auto; }
 .tile.solo h3 { font-size: 44px; line-height: 1.12; }
@@ -189,10 +200,6 @@ button { font: inherit; color: inherit; }
 .offline { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; color: var(--ink-soft); background: #fff; }
 .offline svg { width: 13px; height: 13px; }
 .piece { width: min(420px, 100%); height: auto; border-radius: 26px; box-shadow: var(--sh-float); background: #fff; }
-/* a phone cut by the tile's bottom edge: the same Apple frame, top 300px only */
-.mini { position: relative; width: 300px; height: 300px; overflow: hidden; filter: drop-shadow(0 20px 30px rgba(0,0,0,.10)); }
-.mini::after { content: ""; position: absolute; left: 0; top: 0; width: 300px; height: 613px; background: var(--frame) 0 0 / 100% 100% no-repeat; pointer-events: none; }
-.mini img { position: absolute; left: 16px; top: 15px; width: 268px; height: auto; border-radius: 36px 36px 0 0; }
 .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .pills span { padding: 8px 15px; border-radius: 999px; font-size: 14px; background: #fff; }
 
@@ -276,8 +283,8 @@ button { font: inherit; color: inherit; }
   .tile .phone, .tile .phone.r, .tile .phone.l { top: auto; bottom: -230px; left: 50%; right: auto; width: 240px; margin-left: -120px; }
   .tile.w2 { padding-bottom: 300px; }
   .tile { min-height: 0; }
-  .art-tile { min-height: 340px; }
-  .art-tile .art { min-height: 150px; }
+  .tile.ph1 { padding-bottom: 260px; }
+  .tile.ph1 .phone { bottom: -290px; }
   .tile.solo { padding: 56px 24px; }
   .closing { margin-top: 96px; border-radius: 30px; padding: 80px 24px; }
   .legal h1 { font-size: 44px; }
