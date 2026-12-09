@@ -132,6 +132,89 @@
     pops.forEach(function (p) { po.observe(p); });
   } else { pops.forEach(function (p) { p.classList.add('in'); }); }
 
+  /* ---------- screen stories ----------
+     Each [data-loop] block tells its screen's story once, as it comes into view, then rests on the finished screen.
+     It replays only after leaving the viewport. Motion is springs (the same spring() as the headline): pieces of the
+     real screenshot rise, grow or draw into place over a mask in the screen's own colour. Reduced motion, or no
+     IntersectionObserver: nothing runs and the plain screenshot shows. */
+  var loops = document.querySelectorAll('[data-loop]');
+  if ('IntersectionObserver' in window && !reduce && document.body.animate) {
+    root.classList.add('loops');
+    var hasLinear = window.CSS && CSS.supports && CSS.supports('animation-timing-function', 'linear(0, 1)');
+    var sp = function (d, r) { var s = spring(d, r); return hasLinear ? s : { easing: 'cubic-bezier(.16,1,.3,1)', duration: s.duration }; };
+    var RISE = sp(1, .45), GROW = sp(1, .55), DRAW = sp(1, .9), QUICK = sp(1, .3);
+    var BANNER = sp(.86, .42), DROP = sp(.82, .5), RELEASE = sp(.7, .35), SWITCH = sp(.86, .35);
+    var num = function (el, k) { return parseFloat(el.style.getPropertyValue('--' + k)) || 0; };
+
+    /* once per block: give each piece its slice of the screenshot and a mask underneath */
+    var prep = function (l) {
+      var base = l.querySelector('img');
+      l.querySelectorAll('[data-fx]').forEach(function (el) {
+        var t = el.getAttribute('data-fx');
+        if (t === 'flash' || t === 'fill') return;
+        var cv = document.createElement('i');
+        cv.className = 'fx-cv' + (t === 'press' ? ' round' : '');
+        cv.setAttribute('style', el.getAttribute('style'));
+        if (el.hasAttribute('lang')) cv.setAttribute('lang', el.getAttribute('lang'));
+        el.parentNode.insertBefore(cv, el);
+        var x = num(el, 'x'), y = num(el, 'y'), w = num(el, 'w'), h = num(el, 'h');
+        el.style.backgroundImage = 'url(' + (el.getAttribute('data-src') || base.getAttribute('src')) + ')';
+        el.style.backgroundSize = (10000 / w) + '% ' + (10000 / h) + '%';
+        el.style.backgroundPosition = (w < 100 ? x / (100 - w) * 100 : 0) + '% ' + (h < 100 ? y / (100 - h) * 100 : 0) + '%';
+      });
+    };
+
+    /* the story, built paused at its first frame */
+    var story = function (l) {
+      var A = [];
+      var go = function (el, kf, o, delay, fill) {
+        if (!el) return;
+        var a = el.animate(kf, { duration: o.duration, easing: o.easing, delay: delay || 0, fill: fill || 'backwards' });
+        a.pause(); a.currentTime = 0; A.push(a);
+      };
+      l.querySelectorAll('[data-fx]').forEach(function (el) {
+        var t = el.getAttribute('data-fx'), at = +el.getAttribute('data-at') || 0;
+        if (t === 'rise') go(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], RISE, at);
+        if (t === 'grow') go(el, [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], GROW, at);
+        if (t === 'draw') go(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], DRAW, at);
+        if (t === 'flash') go(el, [{ opacity: 0 }, { opacity: .9, offset: .1 }, { opacity: 0 }], { duration: 560, easing: 'ease-out' }, at);
+        if (t === 'fill') go(el, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 5200, easing: 'linear' }, at, 'both');
+        if (t === 'press') {   // down fast, released on a spring
+          go(el, [{ transform: 'none' }, { transform: 'scale(.86)' }], { duration: 110, easing: 'ease-out' }, at, 'forwards');
+          go(el, [{ transform: 'scale(.86)' }, { transform: 'none' }], RELEASE, at + 110, 'forwards');
+        }
+      });
+      if (l.classList.contains('s-catch')) {   // the bank's banner drops in, lifts away, and Đồng's card drops into its place
+        var nb = l.querySelector('.nb'), hide = { opacity: 0, transform: 'translateY(-120%) scale(.96)' }, show = { opacity: 1, transform: 'none' };
+        go(nb, [hide, show], BANNER, 300, 'both');
+        go(nb, [show, hide], QUICK, 2100, 'forwards');
+        go(l.querySelector('.bk'), [{ filter: 'blur(0)', opacity: 1 }, { filter: 'blur(2.2px)', opacity: .75 }], { duration: 450, easing: 'cubic-bezier(.4,0,.2,1)' }, 2150);
+        go(l.querySelector('.dim'), [{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease' }, 2150);
+        go(l.querySelector('.card'), [{ opacity: 0, transform: 'translateY(-28px) scale(.96)' }, show], DROP, 2250);
+      }
+      if (l.classList.contains('lockrow')) {   // App Lock switches on, Face ID answers
+        go(l.querySelector('.tg'), [{ backgroundColor: '#e9e9eb' }, { backgroundColor: '#34c759' }], { duration: 250, easing: 'ease-out' }, 700);
+        go(l.querySelector('.tg i'), [{ transform: 'translateX(-20px)' }, { transform: 'none' }], SWITCH, 700);
+        go(l.querySelector('.fid'), [{ transform: 'none' }, { transform: 'scale(1.12)', offset: .35 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.4,1)' }, 950);
+      }
+      return A;
+    };
+
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var l = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= .25 && !l._played) {
+          l._played = true;
+          l._A.forEach(function (a) { a.play(); });
+        } else if (!e.isIntersecting && l._played) {   // gone from view: rewind so it tells the story again next time
+          l._A.forEach(function (a) { a.cancel(); });
+          l._A = story(l); l._played = false;
+        }
+      });
+    }, { threshold: [0, .25] });
+    loops.forEach(function (l) { prep(l); l._A = story(l); io.observe(l); });
+  }
+
   /* the one underline draws once its heading is in view */
   var marks = document.querySelectorAll('[data-mark]');
   if ('IntersectionObserver' in window && !reduce) {

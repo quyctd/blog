@@ -156,9 +156,34 @@ button { font: inherit; color: inherit; }
 .bk-rows { align-self: stretch; margin: 5cqw 5cqw 0; padding: 2cqw 4cqw; border-radius: 4cqw; background: #fff; }
 .bk-rows i { display: block; height: 3cqw; margin: 3cqw 0; border-radius: 2cqw; background: linear-gradient(90deg, #e3e6e5 0 35%, transparent 35% 55%, #e9ecea 55%); }
 .bk-btn { align-self: stretch; height: 11cqw; margin: auto 5cqw 10cqw; border-radius: 4cqw; background: #3f6f63; }
-.s-catch::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.08); }
+.s-catch .dim { position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,.08); }
 .s-catch .card { position: absolute; left: 3.5cqw; right: 3.5cqw; top: 14cqw; z-index: 3; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.06), 0 24px 50px -16px rgba(16,24,40,.38); }
 .s-catch .card img { width: 100%; height: auto; }
+.s-catch .nb { position: absolute; left: 2.6cqw; right: 2.6cqw; top: 13cqw; z-index: 4; display: flex; gap: 3cqw; align-items: center; padding: 3.4cqw 3.8cqw;
+               border-radius: 7cqw; background: rgba(250,250,250,.86); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+               box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); font: 400 3.5cqw/1.3 -apple-system, var(--sans); color: #1c1c1e; text-align: left; opacity: 0; }
+.nb-ic { flex: none; display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 2.4cqw; background: linear-gradient(160deg, #1f9d55, #0f7a3d); color: #fff; }
+.nb-ic svg { width: 6cqw; height: 6cqw; }
+.nb-tx { min-width: 0; }
+.nb-hd { display: flex; justify-content: space-between; gap: 2cqw; }
+.nb-hd b { font-weight: 600; }
+.nb-hd small { font-size: 3.1cqw; color: rgba(60,60,67,.6); }
+
+
+/* Screen stories (app.js): each tile tells its screen's story once as it comes into view, rests on the finished
+   screen, and replays only after it has left the viewport. Pieces of the real screenshot ([data-fx]) rise, grow or
+   draw into place on springs over a mask in the screen's own colour. Without JS or with reduced motion the
+   plain screenshot shows: masks and pieces stay hidden. */
+.fx, .fx-cv { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; }
+.fx { z-index: 3; opacity: 0; background-repeat: no-repeat; }
+.fx-cv { z-index: 2; background: var(--c, #fff); }
+.loops .fx { opacity: 1; }
+.fx[data-fx="flash"] { background: #fff; opacity: 0; }
+.fx[data-fx="fill"] { background: #fff; border-radius: 99px; transform-origin: left center; }
+.fx[data-fx="press"], .fx-cv.round { border-radius: 50%; }
+.snap .fx { z-index: 3; }
+.wbox { position: relative; width: 100%; }
+.wbox .fx { will-change: transform; }
 
 /* ---------- bento: grey tiles in thirds (1:2 spans), real screens cropped by the tile's edge ---------- */
 .bento { max-width: 1240px; margin: 56px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
@@ -196,7 +221,7 @@ button { font: inherit; color: inherit; }
 .priv .fid svg { width: 19px; height: 19px; }
 .priv .lbl { flex: 1; font-size: 15px; color: #111; text-align: left; }
 .priv .tg { position: relative; width: 51px; height: 31px; border-radius: 999px; background: #34c759; }
-.priv .tg::after { content: ""; position: absolute; top: 2px; right: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+.priv .tg i { content: ""; position: absolute; top: 2px; right: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
 .toast { display: flex; align-items: center; gap: 12px; width: min(340px, 100%); padding: 13px 16px 13px 13px; border-radius: 24px; background: #fff; box-shadow: var(--sh-float); font: 400 14px/1.35 -apple-system, var(--sans); color: #1c1c1e; }
 .toast .ok { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: #e9f8ed; color: #248a3d; }
 .toast .ok svg { width: 16px; height: 16px; }
