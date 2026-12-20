@@ -39,14 +39,11 @@ const Intro = () => {
 
       <div className="mt-8 space-y-4 text-base leading-7 text-neutral-600 dark:text-neutral-400">
         <p>
-          I build AI products across the stack — currently working fullstack
-          and leading frontend on mapEDU, an AI platform that maps medical and
-          health-sciences curricula in minutes instead of months. On the side,
-          I design and ship my own apps.
-        </p>
-        <p>
-          I care deeply about details and user experience, and strongly believe
-          in the power of simplicity in both design and engineering.
+          I build AI products end to end, currently working fullstack at
+          mapEDU, an AI platform that maps medical and health-sciences
+          curricula for accreditation in minutes instead of months. On the
+          side, I design and ship my own apps. I care about the details, and
+          believe in simplicity in both design and engineering.
         </p>
       </div>
     </header>

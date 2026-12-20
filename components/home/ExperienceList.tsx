@@ -59,15 +59,6 @@ const ExperienceList: FC<{ roles: Role[] }> = ({ roles }) => {
           )
         })}
       </ol>
-      <p className="mt-8 text-sm">
-        <Link
-          external
-          href="/resume.pdf"
-          className="text-neutral-500 underline-offset-4 hover:text-neutral-900 hover:underline dark:text-neutral-400 dark:hover:text-neutral-100"
-        >
-          Full resume →
-        </Link>
-      </p>
     </div>
   )
 }

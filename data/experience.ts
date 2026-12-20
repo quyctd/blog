@@ -19,7 +19,7 @@ export const roles: Role[] = [
     url: 'https://mapedu.com',
     period: 'Jan 2025 — Present',
     summary:
-      'Working fullstack and leading frontend on AI curriculum mapping for medical, nursing, pharmacy and other health-professions schools.',
+      'Fullstack on AI curriculum mapping for health-professions schools: data intake, AI mapping, and accreditation reports.',
   },
   {
     title: 'Frontend Lead',

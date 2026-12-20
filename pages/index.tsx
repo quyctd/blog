@@ -35,7 +35,8 @@ const Home = () => {
 
       <Section id="writing" title="Writing">
         <p className="text-base leading-7 text-neutral-600 dark:text-neutral-400">
-          I occasionally write about CSS and frontend —{' '}
+          I write about building with AI agents, and occasionally about CSS
+          and frontend —{' '}
           <Link href="/blog" className={inlineLinkClasses}>
             read the blog
           </Link>
